@@ -8,8 +8,9 @@ export class ErroApi extends Error {
   }
 }
 
-export async function requisitarApi(caminho, { metodo = 'GET', corpo, token, signal } = {}) {
-  const headers = new Headers({ Accept: 'application/json' });
+export async function requisitarApi(caminho, { metodo = 'GET', corpo, token, signal, cabecalhos } = {}) {
+  const headers = new Headers(cabecalhos);
+  headers.set('Accept', 'application/json');
   if (token) headers.set('Authorization', `Bearer ${token}`);
   if (corpo !== undefined) headers.set('Content-Type', 'application/json');
 

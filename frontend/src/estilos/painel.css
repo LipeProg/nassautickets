@@ -5,7 +5,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.6rem 1rem;
 }
 
 .painel-cabecalho {
@@ -20,125 +20,149 @@
 
 .painel h1 {
   color: var(--azul-escuro);
-  font-size: clamp(1.75rem, 5vw, 2.25rem);
-  line-height: 1.2;
+  font-size: clamp(1.9rem, 4.6vw, 3.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
 }
 
 .painel-audio {
-  min-height: 2.75rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--azul);
-  border-radius: 0.6rem;
-  background: var(--azul);
-  color: var(--branco);
+  min-height: 2.85rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 2rem;
+  background: var(--branco);
+  color: var(--azul-escuro);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
-.painel-audio:hover {
-  background: var(--azul-escuro);
+.painel-audio:hover,
+.painel-audio[data-ativo="true"] {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--branco);
 }
 
 .painel .painel-aviso {
   margin-bottom: 1rem;
-  padding: 0.85rem 1rem;
+  padding: 1.05rem 1.2rem;
   border: 1px solid var(--cinza-borda);
-  border-radius: 0.65rem;
+  border-inline-start: 0.3rem solid var(--azul);
+  border-radius: 0.85rem;
   background: var(--branco);
   color: var(--azul-escuro);
 }
 
 .painel-chamadas {
   display: grid;
-  align-items: stretch;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: clamp(1rem, 2.6vw, 2rem);
+  gap: clamp(1.45rem, 3vw, 2.4rem);
 }
 
 .painel-destaque {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 28rem;
-  padding: clamp(1.2rem, 3vw, 2.5rem);
-  border-radius: 1.3rem;
-  background: var(--azul-escuro);
+  padding: clamp(1.35rem, 4vw, 3.1rem);
+  border-radius: 1.6rem;
+  background: linear-gradient(115deg, var(--azul-escuro) 44%, #174f75);
   color: var(--branco);
   overflow-wrap: anywhere;
+}
+
+.painel-quadro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.65fr);
+  align-items: stretch;
+  gap: clamp(1.2rem, 4vw, 3.1rem);
 }
 
 .painel-destaque h2,
 .painel-destaque .painel-tipo,
 .painel-destino span {
   color: #d4e9f6;
-  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
 }
 
 .painel .painel-codigo {
-  margin: clamp(1rem, 4vw, 2.5rem) 0 0.35rem;
-  font: 700 clamp(1.85rem, 5.15vw, 4.25rem) / 1.05 Consolas, "Liberation Mono", monospace;
+  margin: clamp(1rem, 4vw, 2.45rem) 0 0.55rem;
+  font: 700 clamp(1.75rem, 6.1vw, 5.45rem) / 1.05 Consolas, "Liberation Mono", monospace;
+  letter-spacing: -0.065em;
 }
 
 .painel-destino {
   display: grid;
-  gap: 0.35rem;
-  margin-top: 1.6rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #4a7893;
+  justify-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #8fcaf05c;
+  border-radius: 1.15rem;
+  background: #28678c;
+  text-align: center;
 }
 
 .painel-destino strong {
-  font: 700 clamp(2.8rem, 7vw, 5.2rem) / 1.05 Consolas, "Liberation Mono", monospace;
+  font: 700 clamp(2.35rem, 8vw, 5.25rem) / 1.05 Consolas, "Liberation Mono", monospace;
+  letter-spacing: -0.06em;
 }
 
 .painel-rodape {
-  margin-top: 1.35rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #5795b6;
   color: #d4e9f6;
   font-weight: 600;
 }
 
 .painel-rodape span {
-  padding: 0.3rem 0.75rem;
-  border-radius: 0.5rem;
-  background: #285975;
-  color: var(--branco);
+  padding: 0.35rem 0.8rem;
+  border-radius: 2rem;
+  background: var(--azul-nevoa);
+  color: var(--azul-escuro);
 }
 
 .painel-historico h2 {
   margin-bottom: 0.8rem;
   color: var(--azul-escuro);
-  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  letter-spacing: -0.035em;
 }
 
 .painel-historico ol {
   display: grid;
-  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.85rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .painel-historico li {
-  padding: 0.8rem 1rem;
+  padding: 0.85rem 1rem;
   border: 1px solid var(--cinza-borda);
-  border-radius: 0.85rem;
+  border-top: 0.2rem solid var(--azul-claro);
+  border-radius: 0.9rem;
   background: var(--branco);
+  box-shadow: var(--sombra-cartao);
   overflow-wrap: anywhere;
 }
 
 .painel-linha strong {
-  font: 700 clamp(1.05rem, 2vw, 1.55rem) / 1.2 Consolas, "Liberation Mono", monospace;
+  font: 700 clamp(1.05rem, 1.85vw, 1.4rem) / 1.2 Consolas, "Liberation Mono", monospace;
 }
 
 .painel-linha:first-child span {
-  color: var(--azul);
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.45rem;
+  background: var(--azul-nevoa);
+  color: var(--azul-escuro);
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
 .painel-detalhes {
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
   color: var(--cinza-texto);
+  font-size: 0.9rem;
 }
 
 .painel time {
@@ -146,12 +170,14 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 48rem) {
-  .painel-chamadas {
+@media (max-width: 39rem) {
+  .painel-quadro {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .painel-destaque {
-    min-height: 0;
+  .painel-destino {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 }

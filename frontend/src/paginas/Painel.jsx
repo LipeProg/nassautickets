@@ -29,7 +29,7 @@ export function Painel() {
       <div className="painel-cabecalho">
         <h1 id="titulo-painel">Painel de chamadas</h1>
         {suportado && (
-          <button type="button" className="painel-audio" onClick={alternarAudio}>
+          <button type="button" className="painel-audio" onClick={alternarAudio} data-ativo={audio === 'ativo'}>
             {audio === 'ativo' ? 'Desativar áudio' : 'Ativar áudio'}
           </button>
         )}
@@ -48,12 +48,16 @@ export function Painel() {
       {maisRecente ? (
         <div className="painel-chamadas">
           <article className="painel-destaque" aria-labelledby="titulo-chamada">
-            <h2 id="titulo-chamada">Chamada mais recente</h2>
-            <p className="painel-codigo">{maisRecente.codigo}</p>
-            <p className="painel-tipo">{tiposSenha[maisRecente.tipo]}</p>
-            <div className="painel-destino">
-              <span>Guichê</span>
-              <strong>{maisRecente.guiche}</strong>
+            <div className="painel-quadro">
+              <div>
+                <h2 id="titulo-chamada">Chamada mais recente</h2>
+                <p className="painel-codigo">{maisRecente.codigo}</p>
+                <p className="painel-tipo">{tiposSenha[maisRecente.tipo]}</p>
+              </div>
+              <div className="painel-destino">
+                <span>Guichê</span>
+                <strong>{maisRecente.guiche}</strong>
+              </div>
             </div>
             <div className="painel-rodape">
               <span>{tipoDeChamada(maisRecente.tentativa)}</span>

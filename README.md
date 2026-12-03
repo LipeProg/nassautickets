@@ -36,6 +36,7 @@ nassauTickets/
 ## Emissão e fila
 
 - `POST /senhas` recebe `{"tipo":"SP"}` (ou `SE`, `SG`) sem login e coloca a senha em espera. A numeração começa em `001` para cada tipo a cada dia. Ao alcançar `999`, novas emissões desse tipo retornam HTTP 409 até o próximo expediente.
+- O Totem envia um UUID no cabeçalho `Idempotency-Key` e conserva a chave na sessão da aba até confirmar a emissão. Repetir a requisição com a mesma chave e tipo devolve a senha original, inclusive fora do expediente. Reusar a chave com outro tipo retorna HTTP 409. Clientes que omitem o cabeçalho continuam criando uma nova senha a cada requisição.
 - `POST /fila/chamar` exige o token de um atendente com guichê selecionado. Retorna a primeira chamada ou HTTP 204 se não houver senha disponível. O turno inicial do dia é SP. No turno SE/SG, SE tem preferência. Dentro de cada tipo vale a ordem de emissão, com desempate pela sequência. Se o grupo da vez estiver vazio, chama-se o outro grupo e mantém-se a vez do grupo que faltou. Fila vazia preserva o turno.
 - A emissão e a primeira chamada funcionam diariamente das 07h até antes das 17h em `America/Recife`. Os horários de emissão e chamada são armazenados em UTC. As senhas em espera tornam-se inelegíveis às 17h. A API registra o descarte no banco na próxima verificação, feita ao iniciar e a cada minuto, inclusive para dias anteriores. O fechamento preserva as senhas que já foram chamadas.
 
@@ -68,4 +69,13 @@ Os endpoints exigem `Authorization: Bearer <token>` de um gestor ativo. O perío
 ## Limitações conhecidas
 
 - O logout remove a sessão do navegador. Um JWT já emitido permanece válido até o vencimento.
-- Se o servidor gravar uma emissão e a resposta da API se perder por falha de rede, repetir a solicitação pode gerar outra senha para a mesma tentativa.
+
+## Atualizar um banco já inicializado
+
+O Docker Compose aplica a migração de emissão no primeiro uso de um volume novo. Para atualizar um volume existente, execute na raiz do projeto:
+
+```bash
+docker compose --env-file backend/.env exec -T mysql sh -c \
+  'export MYSQL_PWD="$MYSQL_PASSWORD"; exec mysql --user="$MYSQL_USER" --database="$MYSQL_DATABASE"' \
+  < backend/sql/002-emissao-idempotente.sql
+```

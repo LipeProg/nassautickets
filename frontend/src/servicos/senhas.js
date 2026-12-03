@@ -6,8 +6,13 @@ export const tiposSenha = {
   SG: 'Atendimento geral',
 };
 
-export function emitirSenha(tipo, signal) {
-  return requisitarApi('/senhas', { metodo: 'POST', corpo: { tipo }, signal });
+export function emitirSenha(tipo, chave, signal) {
+  return requisitarApi('/senhas', {
+    metodo: 'POST',
+    corpo: { tipo },
+    cabecalhos: { 'Idempotency-Key': chave },
+    signal,
+  });
 }
 
 export function obterSequencia(codigo) {

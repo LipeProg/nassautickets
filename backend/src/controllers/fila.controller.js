@@ -1,7 +1,7 @@
 import * as fila from '../services/fila.service.js';
 
 export async function emitirSenha(request, response) {
-  response.status(201).json(await fila.emitirSenha(request.body));
+  response.status(201).json(await fila.emitirSenha(request.body, request.get('Idempotency-Key')));
 }
 
 export async function chamarProximaSenha(request, response) {

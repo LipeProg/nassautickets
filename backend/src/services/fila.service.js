@@ -16,10 +16,22 @@ function validarTipo(tipo) {
   return tipo;
 }
 
-export async function emitirSenha(dados) {
+export async function emitirSenha(dados, chave) {
   const { tipo } = validarCampos(dados, { tipo: validarTipo });
+  if (chave !== undefined && !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(chave)) {
+    throw new ErroHttp(400, 'Idempotency-Key deve ser um UUID.');
+  }
+  const chaveNormalizada = chave?.toLowerCase();
 
   return emTransacao(async (conexao) => {
+    if (chaveNormalizada) {
+      const existente = await fila.reservarEmissao(conexao, chaveNormalizada);
+      if (existente) {
+        if (existente.tipo !== tipo) throw new ErroHttp(409, 'A chave já foi usada para outro tipo de senha.');
+        return { ...existente, estado: 'AGUARDANDO' };
+      }
+    }
+
     const { dataOperacional } = exigirExpedienteAberto();
     await expedientes.garantirExpediente(conexao, dataOperacional);
     const expediente = await expedientes.bloquearExpediente(conexao, dataOperacional);
@@ -36,6 +48,7 @@ export async function emitirSenha(dados) {
     const codigo = `${dataCodigo}-${tipo}${String(sequencia).padStart(3, '0')}`;
     await fila.atualizarSequencia(conexao, dataOperacional, tipo, sequencia);
     const id = await fila.inserirSenha(conexao, { dataOperacional, tipo, sequencia, codigo, emitidaEm });
+    if (chaveNormalizada) await fila.vincularEmissao(conexao, chaveNormalizada, id);
     await registrarEvento(conexao, 'SENHA_EMITIDA', { senhaId: id });
 
     return { id, codigo, tipo, dataOperacional, emitidaEm, estado: 'AGUARDANDO' };

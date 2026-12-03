@@ -1,3 +1,28 @@
+export async function reservarEmissao(conexao, chave) {
+  // O upsert bloqueia a chave até a transação confirmar ou reverter a emissão.
+  await conexao.execute(
+    `INSERT INTO emissao_idempotente (chave) VALUES (?)
+     ON DUPLICATE KEY UPDATE chave = emissao_idempotente.chave`,
+    [chave],
+  );
+  const [[senha]] = await conexao.execute(
+    `SELECT CAST(s.id AS CHAR) AS id, s.codigo, s.tipo,
+            CAST(s.data_operacional AS CHAR) AS dataOperacional, s.emitida_em AS emitidaEm
+     FROM emissao_idempotente e
+     JOIN senha s ON s.id = e.senha_id
+     WHERE e.chave = ?`,
+    [chave],
+  );
+  return senha;
+}
+
+export async function vincularEmissao(conexao, chave, senhaId) {
+  await conexao.execute(
+    'UPDATE emissao_idempotente SET senha_id = ? WHERE chave = ?',
+    [senhaId, chave],
+  );
+}
+
 export async function bloquearSequencia(conexao, dataOperacional, tipo) {
   await conexao.execute(
     `INSERT INTO sequencia_senha (data_operacional, tipo, ultima_sequencia)
