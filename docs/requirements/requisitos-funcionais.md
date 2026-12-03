@@ -40,7 +40,7 @@ As [regras de negócio](regras-de-negocio.md) identificam a origem de cada regra
 | RF-001 | Especificação | O sistema deve autenticar o atendente para permitir que ele chame senhas, inicie atendimentos e encerre atendimentos. | PN-01 |
 | RF-002 | Especificação | O sistema deve restringir as operações de cadastro e o acesso aos relatórios gerenciais ao atendente com perfil adicional de gestor. | — |
 | RF-003 | Especificação | O sistema deve limitar o perfil adicional de gestor a um único atendente. | PN-02 |
-| RF-004 | Proposta | O sistema deve permitir que o atendente encerre sua sessão no terminal. | PN-01 |
+| RF-004 | Proposta | O sistema deve permitir que o atendente encerre a sessão local da aba. O JWT emitido continua sujeito à validade e à verificação de conta ativa na API. | PN-01 |
 
 ### MOD-02 — Gestão de atendentes
 
@@ -93,7 +93,7 @@ A estratégia técnica indicada no README para tratar a concorrência na chamada
 | RF-022 | Especificação | O sistema deve permitir que o atendente encerre o atendimento iniciado. | PN-09 |
 | RF-023 | Especificação | O sistema deve controlar a evolução da senha por uma máquina de estados e permitir apenas as transições autorizadas. | PN-09 |
 | RF-024 | Especificação | O sistema deve permitir que o atendente solicite a segunda e última chamada para uma senha chamada uma vez, quando necessário. | PN-09. Ver RN-012. |
-| RF-025 | Especificação | O sistema deve registrar o não comparecimento após duas chamadas sem resposta, conforme o critério de espera a validar. A proposta anterior de cancelamento permanece em RF-046. | PN-09. Ver RN-013. |
+| RF-025 | Especificação | O sistema deve registrar o não comparecimento após duas chamadas sem resposta, conforme o critério de espera a validar. O registro atual é manual e o sistema deixa o intervalo a critério do atendente. A proposta de cancelamento permanece em RF-046. | PN-09. Ver RN-013. |
 | RF-038 | Especificação | O sistema deve emitir aviso sonoro de última chamada na segunda chamada. | PN-10. Ver RN-012. |
 | RF-039 | Especificação | O sistema deve registrar o atendente e o guichê responsáveis e os horários da primeira chamada, da segunda quando ocorrer, e do início e da finalização do atendimento. | RN-014, RN-029 |
 | RF-045 | Especificação | O sistema deve distinguir os parâmetros de simulação de SP, SE, SG e de senhas não atendidas das durações e resultados observados em atendimentos reais. O sorteio da simulação só se aplica a dados simulados. | PN-14. Ver RN-020 a RN-022. |
@@ -122,7 +122,7 @@ A estratégia técnica indicada no README para tratar a concorrência na chamada
 | --- | --- | --- | --- |
 | RF-031 | Especificação | O sistema deve disponibilizar ao gestor relatórios gerenciais sobre a operação de atendimento. | PN-12 |
 | RF-032 | Proposta | O sistema deve permitir ao gestor filtrar os relatórios por período, tipo de senha e guichê. | PN-12 |
-| RF-033 | Especificação e proposta | O sistema deve apresentar os totais de senhas emitidas e atendidas e o tempo médio de atendimento. A inclusão do tempo médio de espera permanece como proposta. | PN-12. Ver RN-027 e RN-028. |
+| RF-033 | Especificação e proposta | O sistema deve apresentar os totais de senhas emitidas e atendidas e o tempo médio de atendimento. A versão atual também inclui o tempo médio de espera dos atendimentos concluídos. | PN-12. Ver RN-027 e RN-028. |
 | RF-042 | Especificação | O sistema deve oferecer ao gestor relatórios diários e mensais, com quantidades emitidas e atendidas gerais e por tipo e detalhamento por senha. | PN-12. Ver RN-027 e RN-030. |
 | RF-043 | Especificação | O sistema deve disponibilizar indicadores de desempenho ao gestor, incluindo o tempo médio de atendimento calculado com os horários efetivos dos atendimentos concluídos. | PN-12. Ver RN-028. |
 
@@ -137,21 +137,21 @@ A estratégia técnica indicada no README para tratar a concorrência na chamada
 
 ## Decisões de negócio pendentes
 
-| ID | Tema | Decisão a validar |
-| --- | --- | --- |
-| PN-01 | Acesso dos atendentes | Definir as credenciais usadas no login, as regras de sessão e o procedimento de recuperação de acesso. |
-| PN-02 | Cadastro de atendentes e gestão do perfil de gestor | Definir os dados obrigatórios, como designar o primeiro gestor, como transferir o perfil mantendo a regra de um único gestor e como tratar a desativação de um atendente em operação ou que exerça esse perfil. |
-| PN-03 | Cadastro e operação dos guichês | Definir identificação e disponibilidade dos guichês, como o atendente é associado ao guichê, se o uso é exclusivo e como tratar desativação durante atendimento. |
-| PN-04 | Tipos de senha | Confirmar os critérios operacionais para o cliente escolher cada tipo já definido em RN-004. |
-| PN-05 | Numeração | Definir a sequência inicial, como tratar o esgotamento dos três dígitos e qual fuso determina a data de emissão e o reinício diário. |
-| PN-06 | Entrega da senha | Definir se o cliente recebe a senha por exibição no totem, impressão ou ambos. |
-| PN-07 | Ordem de chamada | Definir como selecionar entre `SE` e `SG`, qual é a ordem dentro de cada tipo e como resolver empates. |
-| PN-08 | Alternância em situações excepcionais | Definir o que ocorre quando o grupo da vez está vazio, como retomar a alternância após essa situação e quando reiniciar o ciclo. |
-| PN-09 | Ciclo de vida da senha | Definir intervalos de espera e gatilhos da rechamada e do registro de não comparecimento. Validar se haverá cancelamento administrativo excepcional, com autorização e representação próprias. Ver RN-011 a RN-015. |
-| PN-10 | Painel de chamadas | Definir a apresentação visual, o tipo de aviso sonoro, a ordem de apresentação de chamadas quase simultâneas e se a rechamada reaproveita ou duplica uma posição no histórico das cinco senhas. |
-| PN-11 | Expediente | Definir calendário e fuso, política de emissão fora do horário, tratamento de senhas chamadas sem atendimento iniciado às 17h e representação do descarte no sistema. A regra de descarte da fila e a conclusão de atendimentos já iniciados estão definidas. Ver RN-015 a RN-019. |
-| PN-12 | Relatórios | Definir o critério de corte diário e mensal, o tratamento de atendimentos que cruzem períodos, indicadores complementares, filtros, eventual exportação e se será calculado tempo médio de espera. Ver RN-027 e RN-028. |
-| PN-13 | Auditoria | Definir eventos e campos adicionais aos de RN-029, regras de consulta, filtros e prazo de retenção. |
+| ID | Tema | Comportamento atual | Decisão em aberto |
+| --- | --- | --- | --- |
+| PN-01 | Acesso | Login e senha local com bcrypt. JWT de uma hora e logout local. A senha do gestor pode ser redefinida por script. | Política de sessão por ambiente. |
+| PN-02 | Atendentes | Nome, login e senha. O primeiro gestor é criado por script e não pode ser desativado. A desativação de atendentes exige ausência de atendimento ativo. A reativação está disponível pela API. | Transferência do perfil de gestor. |
+| PN-03 | Guichês | Seleção na sessão. A primeira chamada reserva o guichê e o atendente até o desfecho. Atendimento ativo impede desativação. O código fica fixo após a primeira atribuição. A reativação está disponível pela API. | — |
+| PN-04 | Tipos de senha | O cliente escolhe SP, SE ou SG no totem. | Critérios operacionais de elegibilidade para cada escolha. |
+| PN-05 | Numeração | Sequência de 001 a 999 por dia e tipo, em `America/Recife`. O limite retorna HTTP 409. | — |
+| PN-06 | Entrega da senha | Exibição do código no totem. | Impressão, caso seja aprovada. |
+| PN-07 | Ordem de chamada | No grupo SE/SG, SE tem preferência. A ordem dentro de cada tipo é de emissão, com desempate pela sequência. | Eventual política de espera para SG. |
+| PN-08 | Alternância | O turno diário começa em SP. Quando o grupo da vez está vazio, o outro é atendido e a vez do grupo ausente é preservada no banco. | — |
+| PN-09 | Ciclo de vida | A rechamada e o não comparecimento são manuais. A ausência só pode ser registrada após a segunda chamada, sem intervalo mínimo imposto pelo sistema. | Intervalo operacional e eventual cancelamento administrativo. |
+| PN-10 | Painel | As cinco chamadas mais recentes incluem a rechamada como evento próprio. O navegador anuncia em português brasileiro com áudio ativado. O cursor recupera eventos na reconexão. | — |
+| PN-11 | Expediente | Diário, das 07h até antes das 17h em `America/Recife`. Emissão, chamada, rechamada e início exigem expediente aberto. O fechamento retira da fila as senhas sem chamada. As chamadas pendentes podem seguir no próximo expediente. Finalização e registro de ausência continuam permitidos. | — |
+| PN-12 | Relatórios | Diário ou mensal, com totais, duração média e tempo médio de espera dos atendimentos concluídos. A interface oferece filtro por dia ou mês. A emissão conta pela emissão e o atendimento pela conclusão. | Filtros adicionais, exportação e outros indicadores. |
+| PN-13 | Auditoria | Consulta de auditoria por dia ou mês, com uma linha por senha e os horários da operação. A trilha de eventos também guarda as alterações cadastrais e os descartes. | Consulta por tipo de evento, eventos adicionais e retenção. |
 
 ### Decisão adotada para a simulação
 

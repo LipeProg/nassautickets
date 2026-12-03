@@ -87,7 +87,7 @@ Definir as condições de qualidade e operação do totem, do painel de chamadas
 
 | ID | Tema | Decisão a validar |
 | --- | --- | --- |
-| PNF-01 | Autenticação e configuração segura | Definir o mecanismo de autenticação, as regras de sessão e, se houver senha local, o algoritmo e os parâmetros do hash. Definir também como será feito o provisionamento de segredos e certificados por ambiente. Relaciona-se à PN-01. |
+| PNF-01 | Autenticação e configuração segura | A implementação usa bcrypt, JWT de uma hora, logout local e segredos em variáveis de ambiente. Permanecem em avaliação a política de configuração e os certificados para outros ambientes. Relaciona-se à PN-01. |
 | PNF-02 | Desempenho e capacidade | Definir metas de latência e taxa de erros da API por operação, intervalo aceitável até o aviso no painel, volumes de dados, carga simultânea de terminais e requisições e cenário de medição. |
 | PNF-03 | Restrições e vínculos | Definir a modelagem das chaves e as políticas de atualização e exclusão de dados vinculados ao histórico, preservando a unicidade e a sequência diária por tipo de RN-010. Relaciona-se à PN-05. |
 | PNF-04 | Disponibilidade e recuperação | Aprovar o indicador e a meta de disponibilidade, a janela de medição e o tratamento de manutenções. Definir tempo máximo de recuperação (RTO), perda de dados aceitável (RPO), frequência dos backups e dos testes de restauração e procedimento de retomada. Relaciona-se à PN-11. |

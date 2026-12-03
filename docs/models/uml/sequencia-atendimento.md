@@ -29,34 +29,38 @@ sequenceDiagram
             else Transação confirmada
                 BD-->>AS: Confirmar primeira chamada
                 AS-->>AA: Confirmar código chamado
-                AS-->>P: Disponibilizar a chamada confirmada
+                P->>AS: Consultar chamadas por polling
+                AS-->>P: Retornar chamadas confirmadas
                 P-->>AC: Mostrar senha e guichê com aviso sonoro
 
                 opt Cliente ausente e critérios de rechamada atendidos
                     AA->>AS: Solicitar segunda chamada
                     AS->>BD: Validar vínculo, estado e expediente e gravar segunda chamada
                     BD-->>AS: Confirmar estado CHAMADA_NOVAMENTE
-                    AS-->>P: Disponibilizar a segunda chamada confirmada
+                    P->>AS: Consultar eventos após o cursor
+                    AS-->>P: Retornar a segunda chamada confirmada
                     P-->>AC: Mostrar senha e guichê com aviso sonoro de última chamada
                 end
 
                 alt Cliente comparece e o início é permitido
                     AC->>AA: Apresentar-se no guichê
                     AA->>AS: Iniciar atendimento
-                    AS->>BD: Validar vínculo e estado e gravar início e EM_ATENDIMENTO
+                    AS->>BD: Validar vínculo, estado e expediente e gravar início e EM_ATENDIMENTO
                     BD-->>AS: Confirmar início
                     AS-->>AA: Confirmar início
                     AA->>AS: Finalizar atendimento já iniciado
                     AS->>BD: Validar estado e gravar fim e ATENDIDA
                     BD-->>AS: Confirmar finalização
                     AS-->>AA: Confirmar conclusão
-                else Duas chamadas sem resposta e critério de espera atendido
-                    AS->>BD: Registrar NÃO_COMPARECEU conforme o gatilho aprovado
+                else Duas chamadas sem resposta
+                    AA->>AS: Registrar não comparecimento
+                    AS->>BD: Validar transição e registrar NÃO_COMPARECEU
                     BD-->>AS: Confirmar registro de ausência
+                    AS-->>AA: Confirmar não comparecimento
                 end
             end
         end
     end
 ```
 
-A primeira chamada grava o atendimento, o estado e o próximo grupo em uma única transação. A rechamada mantém a atribuição da primeira chamada. Os eventos auditáveis são persistidos em `EVENTO_AUDITORIA` junto à operação transacional, quando aplicável. O painel apresenta as últimas cinco senhas chamadas e recebe apenas chamadas confirmadas. O início após as 17h, quando a senha já foi chamada, depende de PN-11, e a finalização de atendimento já iniciado continua permitida. [MER](../../mer/mer.md) · [Regras de negócio](../../requirements/regras-de-negocio.md)
+A primeira chamada grava o atendimento, o estado e o próximo grupo em uma única transação. A rechamada mantém a atribuição da primeira chamada. Os eventos auditáveis são persistidos em `EVENTO_AUDITORIA` junto à operação transacional, quando aplicável. O painel apresenta as últimas cinco senhas chamadas e recebe apenas chamadas confirmadas. O início exige expediente aberto. A finalização e o não comparecimento podem ser registrados após o fechamento. Se a resposta de um encerramento se perder, o terminal consulta a senha pelo identificador antes de liberar nova tentativa. [MER](../../mer/mer.md) · [Regras de negócio](../../requirements/regras-de-negocio.md)

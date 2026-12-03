@@ -51,4 +51,4 @@ flowchart LR
     G --- UC017
 ```
 
-O AS aplica as regras dentro da fronteira do sistema e conduz o encerramento do expediente. Em UC-009, o gatilho manual ou automático segue pendente em PN-09, e em UC-016 o acesso do gestor segue a proposta de RF-036. [Requisitos funcionais](../../requirements/requisitos-funcionais.md)
+O AS aplica as regras dentro da fronteira do sistema e conduz o encerramento do expediente. Em UC-009, o atendente registra a ausência manualmente após duas chamadas. Em UC-016, o gestor consulta a auditoria por dia ou mês. [Requisitos funcionais](../../requirements/requisitos-funcionais.md)

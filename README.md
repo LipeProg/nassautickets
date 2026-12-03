@@ -1,37 +1,113 @@
 # nassauTickets
 
-Sistema de Controle de Atendimento para um Laboratório de Análises Clínicas, responsável pelo gerenciamento completo de emissão, priorização de fila, chamada sonora/visual, atendimento nos guichês, auditoria e relatórios gerenciais.
+Sistema acadêmico de controle de atendimento para um laboratório de análises clínicas. O cliente emite uma senha anônima no totem e acompanha as chamadas no painel. Atendentes operam a fila nos guichês, e o gestor mantém os cadastros e consulta relatórios e auditoria.
+
+
+## Membros
+
+| Luis Felipe Ferreira de Oliveira | 01806955| Scrum Master |
 
 ## Objetivo
 
-Consolidar práticas de engenharia de software, organização de repositórios Git/GitHub, documentação técnica, banco de dados relacional, APIs REST e desenvolvimento frontend com React, atendendo integralmente às regras de negócio e requisitos operacionais do laboratório.
+Aplicar engenharia de requisitos, modelagem relacional e desenvolvimento web ao controle de filas, desde a emissão até a conclusão do atendimento.
 
-## Tecnologias Utilizadas
+## Tecnologias utilizadas
 
-* **Banco de Dados:** MySQL 8.0
-* **Backend:** Node.js LTS 22 com Express
-* **Frontend:** React 19 (Vite)
+- **Banco de dados** — MySQL 8.0 em Docker Compose. O InnoDB oferece chaves e transações com bloqueio de linhas para preservar a numeração e a atribuição das senhas.
+- **Backend** — Node.js 22, Express 5 e o driver `mysql2`. A API REST centraliza as regras e usa JWT para autenticação e bcrypt para armazenar hashes de senhas.
+- **Frontend** — React 19, Vite 8, React Router e CSS. Os componentes compartilham a navegação e a sessão, e o painel consulta a API periodicamente.
 
-### Justificativa Técnica
-A stack **Node.js + Express + React + MySQL 8.0** foi escolhida pela uniformidade de linguagem (JavaScript/JSON de ponta a ponta), facilidade de integração via API REST, suporte nativo do MySQL 8.0 a transações com bloqueio (`FOR UPDATE`) para controle de concorrência na chamada de senhas, e reatividade do React para atualização dinâmica do totem, painel de chamadas e terminal do atendente.
+JavaScript e JSON são usados no frontend e no backend. O navegador acessa o MySQL por meio da API.
 
-## Arquitetura e Visão Geral do Sistema
+## Arquitetura e estrutura
 
-O sistema opera com três agentes principais:
-* **AC (Agente Cliente):** interage anonimamente via Totem para emitir senhas (`SP`, `SE`, `SG`).
-* **AA (Agente Atendente):** autentica-se no sistema para chamar senhas, iniciar e encerrar atendimentos. Um único atendente possui perfil adicional de **Gestor** para cadastros e relatórios.
-* **AS (Agente Sistema):** orquestra a regra de priorização `[SP] -> [SE|SG] -> [SP] -> [SE|SG]`, numeração `YYMMDD-PPSQ`, máquina de estados das senhas, expediente (07h às 17h) e persistência de auditoria.
+As rotas e os controladores recebem as requisições. Os serviços aplicam as regras de negócio e usam repositórios para consultar ou gravar dados no MySQL. O perfil adicional de gestor é restrito a um único atendente.
 
-### Estrutura do Repositório
 ```text
 nassauTickets/
-├── backend/          # API REST em Node.js + Express e scripts SQL
-├── docs/             # Documentação (requisitos, MER, UML, mockups e branding)
-├── frontend/         # Aplicação Web em React (Totem, Painel e Atendimento)
+├── backend/
+│   ├── src/          # Configuração, rotas, controladores, serviços e repositórios
+│   ├── scripts/      # Criação e recuperação do gestor, simulação
+│   └── sql/          # Esquema inicial e migração de idempotência
+├── docs/             # Requisitos, MER, diagramas e mockups
+├── frontend/
+│   └── src/          # Páginas, componentes, hooks, serviços e estilos
+├── docker-compose.yml
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
+
+Consulte os [requisitos](docs/requirements/), o [MER](docs/mer/mer.md), os [diagramas UML](docs/models/uml/) e os [mockups](docs/mockups/).
+
+## Instalação e execução local
+
+### 1. Pré-requisitos e clone
+
+Use Git, Node.js **22.12 ou posterior da linha 22.x** com npm, Docker com Compose v2 que ofereça a opção `--wait` e um navegador. Use OpenSSL para gerar o segredo do JWT.
+
+```bash
+git clone -b dev https://github.com/LipeProg/nassautickets.git
+cd nassautickets
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+openssl rand -hex 32
+```
+
+### 2. Variáveis de ambiente
+
+No `backend/.env`, substitua os valores de exemplo de `DB_PASSWORD` e `DB_ROOT_PASSWORD` por senhas locais. Cole a saída do OpenSSL em `JWT_SECRET`. Mantenha o segredo e as senhas nos arquivos locais.
+
+| Arquivo | Valores locais |
+| --- | --- |
+| `backend/.env` | `PORT=3000`, `CORS_ORIGIN=http://localhost:5173`, `DB_HOST=127.0.0.1`, `DB_PORT=3307`, `DB_NAME=nassautickets` e `DB_USER=nassautickets` |
+| `frontend/.env` | `VITE_API_URL=http://localhost:3000` |
+
+Se mudar a porta da API, atualize também `VITE_API_URL`. Se usar outra origem para o frontend, ajuste `CORS_ORIGIN`.
+
+### 3. MySQL e dependências
+
+Execute os comandos na raiz do projeto. O Compose usa o arquivo `backend/.env` e aplica os scripts SQL em ordem na primeira inicialização de um volume novo.
+
+```bash
+docker compose --env-file backend/.env up -d --wait mysql
+npm --prefix backend ci
+npm --prefix frontend ci
+```
+
+Se já usava um volume criado antes da migração de idempotência, siga o procedimento de [atualização do banco](#atualizar-um-banco-já-inicializado).
+
+### 4. Primeiro gestor
+
+Com o MySQL disponível, preencha `GESTOR_NOME`, `GESTOR_LOGIN` e `GESTOR_SENHA` no `backend/.env`. A senha deve ter pelo menos oito caracteres e no máximo 72 bytes.
+
+```bash
+npm --prefix backend run criar-gestor
+```
+
+Após o cadastro, remova os valores `GESTOR_*` do arquivo local. Use as credenciais cadastradas em `/login`. No primeiro acesso, cadastre um guichê em **Guichês** e selecione-o no terminal antes de chamar uma senha.
+
+### 5. Backend e frontend
+
+Na raiz, execute um comando por terminal.
+
+```bash
+npm --prefix backend run dev
+npm --prefix frontend run dev
+```
+
+`npm --prefix backend start` inicia a API sem reinicialização automática por alterações de código.
+
+| Interface | Endereço | Acesso |
+| --- | --- | --- |
+| Totem | <http://localhost:5173/> | Público |
+| Painel | <http://localhost:5173/painel> | Público |
+| Login | <http://localhost:5173/login> | Público |
+| Terminal | <http://localhost:5173/atendimento> | Atendente autenticado |
+| Gestão de atendentes | <http://localhost:5173/gestao/atendentes> | Gestor |
+| Gestão de guichês | <http://localhost:5173/gestao/guiches> | Gestor |
+| Relatórios e auditoria | <http://localhost:5173/gestao/relatorios> | Gestor |
+| Status da API e do banco | <http://localhost:3000/health> | Público |
 
 ## Emissão e fila
 
@@ -47,11 +123,19 @@ nassauTickets/
 - `POST /atendimentos/:senhaId/rechamar`, `/iniciar`, `/finalizar` e `/nao-comparecimento` operam sobre a senha atribuída ao atendente. Uma transição incompatível com o estado atual retorna HTTP 409.
 - Se a resposta de uma finalização ou de um registro de não comparecimento se perder, o terminal guarda a pendência na sessão da aba. Use **Consultar situação da senha** para confirmar o resultado. Uma nova tentativa fica disponível somente após a consulta e se o estado ainda permitir a ação.
 - A primeira chamada reserva o atendente e o guichê até a finalização ou o registro de não comparecimento. A rechamada é a segunda e última tentativa. A ausência é confirmada manualmente pelo atendente após duas chamadas, sem tempo mínimo imposto pelo sistema (PN-09).
-- Rechamar e iniciar exigem o guichê ativo da atribuição e expediente aberto. Uma senha já chamada que continuar pendente às 17h pode ser retomada no próximo expediente. A finalização de atendimento iniciado e o registro de não comparecimento ficam disponíveis fora do expediente, mesmo se o guichê tiver sido desativado (PN-11).
+- Rechamar e iniciar exigem o guichê ativo da atribuição e expediente aberto. Uma senha já chamada que continuar pendente às 17h pode ser retomada no próximo expediente. A finalização de atendimento iniciado e o registro de não comparecimento ficam disponíveis fora do expediente (PN-11). Atendimento ativo impede a desativação do atendente ou do guichê.
 
 ## Simulação
 
-Na raiz do projeto, execute `npm --prefix backend run simular`. O script usa 100 senhas fictícias por categoria, todas em fila desde o início, e processa as chamadas com a mesma alternância da aplicação. Os tempos são sorteados em minutos simulados e a probabilidade de ausência é de 5% para cada senha. O resumo mostra quantidades e médias por categoria. A simulação roda em memória e dispensa MySQL e a API.
+Na raiz do projeto, execute `npm --prefix backend run simular`. O script usa 100 senhas fictícias por categoria, todas em fila desde o início, e aplica a mesma alternância da operação. Cada senha tem 5% de chance de ausência. O resumo mostra os totais e a média de duração dos atendimentos realizados por categoria.
+
+| Categoria | Duração simulada |
+| --- | --- |
+| SP | Distribuição uniforme entre 10 e 20 minutos |
+| SE | 1 minuto em 95% dos casos e 5 minutos nos demais |
+| SG | Distribuição uniforme entre 2 e 8 minutos |
+
+A simulação roda em memória e dispensa a API e o MySQL.
 
 ## Painel de chamadas
 
@@ -76,7 +160,10 @@ Os endpoints exigem `Authorization: Bearer <token>` de um gestor ativo. O perío
 
 ## Limitações conhecidas
 
-- O logout remove a sessão do navegador. Um JWT já emitido permanece válido até o vencimento.
+- O logout remove a sessão da aba. Um JWT já emitido pode ser aceito pela API até sua expiração, uma hora após o login, enquanto a conta estiver ativa.
+- A deduplicação de emissões depende da reutilização da mesma chave de idempotência. Uma repetição sem a chave original pode emitir outra senha.
+- O áudio do painel depende do suporte do navegador e da ativação pelo usuário. A recuperação de chamadas usa o cursor da página aberta.
+- Os relatórios da interface têm seleção por dia ou mês. Filtros por tipo, guichê ou evento e exportação permanecem em avaliação.
 
 ## Atualizar um banco já inicializado
 
@@ -87,3 +174,16 @@ docker compose --env-file backend/.env exec -T mysql sh -c \
   'export MYSQL_PWD="$MYSQL_PASSWORD"; exec mysql --user="$MYSQL_USER" --database="$MYSQL_DATABASE"' \
   < backend/sql/002-emissao-idempotente.sql
 ```
+
+## Estratégia de branches
+
+- `dev` reúne as alterações de desenvolvimento e é a branch de referência para executar a implementação atual.
+- `main` é reservada para versões estáveis. A versão de entrega pode ser incorporada após a revisão do conteúdo em `dev`.
+
+## Membros
+
+| Nome | Matrícula | Papel |
+| --- | --- | --- |
+| Luis Felipe Ferreira de Oliveira | A confirmar | A confirmar |
+
+O nome consta na [licença MIT](LICENSE). A matrícula, o papel acadêmico e a composição completa da equipe precisam de confirmação.
