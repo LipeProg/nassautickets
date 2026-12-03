@@ -8,6 +8,7 @@ import { authRoutes } from './routes/auth.routes.js';
 import { filaRoutes } from './routes/fila.routes.js';
 import { guicheRoutes } from './routes/guiches.routes.js';
 import { healthRoutes } from './routes/health.routes.js';
+import { painelRoutes } from './routes/painel.routes.js';
 
 export const app = express();
 
@@ -19,5 +20,6 @@ app.use('/auth', authRoutes);
 app.use('/atendentes', atendenteRoutes);
 app.use('/atendimentos', atendimentoRoutes);
 app.use('/guiches', guicheRoutes);
+app.use('/painel', painelRoutes);
 app.use(filaRoutes);
 app.use(tratarErros);

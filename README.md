@@ -45,3 +45,7 @@ nassauTickets/
 - `POST /atendimentos/:senhaId/rechamar`, `/iniciar`, `/finalizar` e `/nao-comparecimento` operam sobre a senha atribuída ao atendente. Uma transição incompatível com o estado atual retorna HTTP 409.
 - A primeira chamada reserva o atendente e o guichê até a finalização ou o registro de não comparecimento. A rechamada é a segunda e última tentativa. A ausência é confirmada manualmente pelo atendente após duas chamadas, sem tempo mínimo imposto pelo sistema (PN-09).
 - Rechamar e iniciar exigem o guichê ativo da atribuição e expediente aberto. Uma senha já chamada que continuar pendente às 17h pode ser retomada no próximo expediente. A finalização de atendimento iniciado e o registro de não comparecimento ficam disponíveis fora do expediente, mesmo se o guichê tiver sido desativado (PN-11).
+
+## Painel de chamadas
+
+`GET /painel/chamadas` é público e pode ser consultado periodicamente. Retorna `{ "chamadas": [...] }` com até cinco eventos, do mais recente ao mais antigo. A primeira chamada e a rechamada ocupam posições próprias. Cada item contém `eventoId` (código da senha e tentativa), `codigo`, `tipo`, `guiche` (código), `chamadaEm` (UTC) e `tentativa` (`1` ou `2`). O painel pode usar `eventoId` para emitir o aviso apenas para chamadas novas e usar a tentativa `2` para sinalizar a última chamada.
