@@ -1,0 +1,239 @@
+.cabecalho-sair {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #78a8c7;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--branco);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cabecalho-sair:hover {
+  background: #285975;
+}
+
+.login-area {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  overflow: hidden;
+  max-width: 61rem;
+  margin-inline: auto;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 1.3rem;
+  background: var(--branco);
+}
+
+.login-laboratorio {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: var(--azul-escuro);
+  color: var(--branco);
+}
+
+.login-laboratorio span {
+  display: grid;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #78a8c7;
+  border-radius: 0.75rem;
+  color: #d4e9f6;
+  font-size: 2rem;
+}
+
+.login-laboratorio p {
+  margin: 0;
+  font-size: clamp(1.65rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.login-conteudo {
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.login-conteudo h1,
+.terminal h1 {
+  margin: 0;
+  color: var(--azul-escuro);
+  font-size: clamp(1.75rem, 5vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.login-conteudo > p {
+  margin: 0.45rem 0 1.25rem;
+  color: var(--cinza-texto);
+}
+
+.operacao-formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.operacao-formulario label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+.operacao-formulario input,
+.operacao-formulario select {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 0.55rem;
+  background: var(--branco);
+  color: var(--azul-escuro);
+  font: inherit;
+  font-weight: 400;
+}
+
+.operacao-botao {
+  min-height: 2.85rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--azul);
+  border-radius: 0.55rem;
+  background: var(--azul);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.operacao-botao:not(:disabled):hover {
+  background: var(--azul-escuro);
+  color: var(--branco);
+}
+
+.operacao-secundario {
+  border-color: var(--cinza-borda);
+  background: var(--branco);
+  color: var(--azul);
+}
+
+.operacao-botao:disabled {
+  border-color: var(--cinza-borda);
+  background: #edf3f7;
+  color: var(--cinza-texto);
+  cursor: not-allowed;
+}
+
+.operacao-aviso {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 0.65rem;
+  background: #f6f9fb;
+}
+
+.operacao-erro,
+.operacao-aviso[role="alert"] {
+  border-inline-start: 0.25rem solid var(--azul);
+}
+
+.terminal-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.terminal-cabecalho p,
+.terminal-complemento {
+  margin: 0.4rem 0 0;
+  color: var(--cinza-texto);
+}
+
+.terminal-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.55fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.terminal-cartao {
+  padding: clamp(1.1rem, 3vw, 1.7rem);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 1rem;
+  background: var(--branco);
+}
+
+.terminal-cartao h2 {
+  margin: 0;
+  color: var(--azul-escuro);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.terminal-cartao form {
+  margin-block: 1.25rem;
+}
+
+.terminal-proxima {
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.terminal-estado {
+  display: inline-block;
+  margin: 0.8rem 0 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  background: #e2eff7;
+  color: var(--azul-escuro);
+  font-weight: 700;
+}
+
+.terminal-senha {
+  margin: 1rem 0 0;
+  color: var(--azul-escuro);
+  font: 700 clamp(1.5rem, 5vw, 3.1rem) / 1.15 Consolas, "Liberation Mono", monospace;
+  overflow-wrap: anywhere;
+}
+
+.terminal-horarios,
+.terminal-acoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.8rem;
+}
+
+.terminal-horarios {
+  margin: 1.15rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cinza-borda);
+}
+
+.terminal-horarios dt {
+  color: var(--cinza-texto);
+  font-size: 0.9rem;
+}
+
+.terminal-horarios dd {
+  margin: 0.2rem 0 0;
+  font: 700 1.3rem Consolas, "Liberation Mono", monospace;
+}
+
+.terminal-acoes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .login-area,
+  .terminal-colunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 28rem) {
+  .terminal-acoes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './componentes/Layout.jsx';
+import { RotaPrivada } from './componentes/RotaPrivada.jsx';
+import { useSessao } from './hooks/useSessao.js';
 import { Atendimento } from './paginas/Atendimento.jsx';
 import { GestaoAtendentes } from './paginas/GestaoAtendentes.jsx';
 import { GestaoGuiches } from './paginas/GestaoGuiches.jsx';
@@ -22,6 +24,9 @@ const linksInternos = [
 ];
 
 export function App() {
+  const { sessao, encerrarSessao } = useSessao();
+  const navegacaoInterna = sessao?.atendente.gestor === true ? linksInternos : linksInternos.slice(0, 1);
+
   return (
     <Routes>
       <Route element={<Layout links={linksPublicos} />}>
@@ -29,11 +34,15 @@ export function App() {
         <Route path="/painel" element={<Painel />} />
         <Route path="/login" element={<Login />} />
       </Route>
-      <Route element={<Layout links={linksInternos} />}>
-        <Route path="/atendimento" element={<Atendimento />} />
-        <Route path="/gestao/atendentes" element={<GestaoAtendentes />} />
-        <Route path="/gestao/guiches" element={<GestaoGuiches />} />
-        <Route path="/gestao/relatorios" element={<Relatorios />} />
+      <Route element={<RotaPrivada />}>
+        <Route element={<Layout links={navegacaoInterna} aoSair={encerrarSessao} />}>
+          <Route path="/atendimento" element={<Atendimento />} />
+          <Route element={<RotaPrivada exigeGestor />}>
+            <Route path="/gestao/atendentes" element={<GestaoAtendentes />} />
+            <Route path="/gestao/guiches" element={<GestaoGuiches />} />
+            <Route path="/gestao/relatorios" element={<Relatorios />} />
+          </Route>
+        </Route>
       </Route>
     </Routes>
   );

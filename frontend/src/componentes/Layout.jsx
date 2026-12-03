@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 
-export function Layout({ links }) {
+export function Layout({ links, aoSair }) {
   return (
     <>
       <header className="cabecalho">
@@ -13,6 +13,7 @@ export function Layout({ links }) {
             {links.map(({ caminho, rotulo }) => (
               <NavLink key={caminho} to={caminho} end>{rotulo}</NavLink>
             ))}
+            {aoSair && <button className="cabecalho-sair" type="button" onClick={aoSair}>Sair</button>}
           </nav>
         </div>
       </header>
