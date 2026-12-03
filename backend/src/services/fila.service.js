@@ -94,7 +94,7 @@ export async function chamarProximaSenha({ atendente, guicheId }) {
     await registrarEvento(conexao, 'SENHA_CHAMADA', { atorId: atendente.id, guicheId, senhaId });
 
     return { ...senha, id: senhaId, estado: 'CHAMADA', chamadaEm, guiche: { id: guicheId, codigo: guiche.codigo } };
-  });
+  }, { serializarChamadas: true });
 }
 
 export async function fecharExpedientesPendentes() {

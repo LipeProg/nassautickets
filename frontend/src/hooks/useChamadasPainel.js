@@ -1,12 +1,17 @@
 import { useEffect, useState } from 'react';
 import { requisitarApi } from '../servicos/api.js';
 
+function normalizarChamada(chamada) {
+  return { ...chamada, tentativa: Number(chamada.tentativa) };
+}
+
 export function useChamadasPainel() {
-  const [painel, setPainel] = useState({ chamadas: null, indisponivel: false });
+  const [painel, setPainel] = useState({ chamadas: null, eventos: [], indisponivel: false });
 
   useEffect(() => {
     let montado = true;
     let requisicao;
+    let cursor;
 
     async function atualizar() {
       if (requisicao) return;
@@ -15,13 +20,19 @@ export function useChamadasPainel() {
       requisicao = controle;
       const limite = window.setTimeout(() => controle.abort(), 8000);
       try {
-        const dados = await requisitarApi('/painel/chamadas', { signal: controle.signal });
-        if (!Array.isArray(dados?.chamadas)) throw new Error('Resposta inválida do painel.');
-        const chamadas = dados.chamadas.slice(0, 5).map((chamada) => ({
-          ...chamada,
-          tentativa: Number(chamada.tentativa),
-        }));
-        if (montado) setPainel({ chamadas, indisponivel: false });
+        const caminho = cursor === undefined ? '/painel/chamadas' : `/painel/chamadas?depoisDe=${cursor}`;
+        const dados = await requisitarApi(caminho, { signal: controle.signal });
+        if (!Array.isArray(dados?.chamadas) || !Array.isArray(dados.eventos)
+          || typeof dados.cursor !== 'string' || !/^\d+$/.test(dados.cursor)) {
+          throw new Error('Resposta inválida do painel.');
+        }
+        if (!montado) return;
+        setPainel({
+          chamadas: dados.chamadas.slice(0, 5).map(normalizarChamada),
+          eventos: dados.eventos.map(normalizarChamada),
+          indisponivel: false,
+        });
+        cursor = dados.cursor;
       } catch {
         if (montado) setPainel((anterior) => ({ ...anterior, indisponivel: true }));
       } finally {

@@ -20,8 +20,8 @@ function tipoDeChamada(tentativa) {
 
 export function Painel() {
   useTituloPagina('Painel de chamadas');
-  const { chamadas, indisponivel } = useChamadasPainel();
-  const { audio, suportado, alternarAudio } = useAvisosSonoros(chamadas);
+  const { chamadas, eventos, indisponivel } = useChamadasPainel();
+  const { audio, suportado, alternarAudio } = useAvisosSonoros(eventos);
   const [maisRecente, ...anteriores] = chamadas ?? [];
 
   return (

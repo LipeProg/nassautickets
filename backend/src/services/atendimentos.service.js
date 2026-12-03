@@ -41,6 +41,18 @@ export function consultarAtual(atendenteId) {
   return atendimentos.buscarAtendimentoAtual(atendenteId);
 }
 
+export async function consultarPorSenha(senhaId, atendenteId) {
+  return emTransacao(async (conexao) => {
+    // Aguarda uma transição em curso do atendente antes de consultar o estado confirmado.
+    const responsavel = await buscarAtendente(atendenteId, conexao);
+    if (!responsavel?.ativo) throw new ErroHttp(401, 'Acesso do atendente indisponível.');
+
+    const atendimento = await atendimentos.buscarAtendimento(senhaId, atendenteId, conexao, { bloquear: false });
+    if (!atendimento) throw new ErroHttp(404, 'Atendimento não encontrado.');
+    return atendimento;
+  });
+}
+
 export async function transicionarAtendimento(senhaId, { atendente, guicheId }, acao) {
   const transicao = transicoes[acao];
   const vinculo = await atendimentos.buscarAtendimento(senhaId, atendente.id);
@@ -75,5 +87,5 @@ export async function transicionarAtendimento(senhaId, { atendente, guicheId }, 
     await registrarEvento(conexao, transicao.evento, { atorId: atendente.id, guicheId: atual.guicheId, senhaId });
 
     return { ...atual, ...horarios, estado: transicao.estado };
-  });
+  }, { serializarChamadas: acao === 'rechamar' });
 }

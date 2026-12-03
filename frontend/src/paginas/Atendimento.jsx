@@ -24,13 +24,13 @@ function Horario({ valor }) {
 export function Atendimento() {
   useTituloPagina('Terminal do atendente');
   const { sessao } = useSessao();
-  const { dados, carregando, sincronizado, aviso, atualizar, vincular, chamarProxima, transicionar } = useTerminal();
+  const { dados, carregando, sincronizado, aviso, pendencia, atualizar, vincular, chamarProxima, transicionar } = useTerminal();
   const [escolha, setEscolha] = useState(null);
   const guiches = dados?.guiches ?? [];
   const atendimento = dados?.atendimento;
   const guiche = guiches.find(({ id }) => id === sessao.guicheId);
   const escolhido = guiches.find(({ id }) => id === (escolha ?? sessao.guicheId));
-  const podeOperar = sincronizado && !carregando;
+  const podeOperar = sincronizado && !carregando && !pendencia;
   const noGuicheResponsavel = Boolean(guiche && guiche.id === String(atendimento?.guicheId));
   const primeiraChamada = atendimento?.estado === 'CHAMADA';
   const segundaChamada = atendimento?.estado === 'CHAMADA_NOVAMENTE' && Boolean(atendimento.segundaChamadaEm);
@@ -44,12 +44,15 @@ export function Atendimento() {
           <p>{sessao.atendente.nome} · {sessao.atendente.gestor ? 'Gestor' : 'Atendente'}</p>
         </div>
         <button type="button" className="operacao-botao operacao-secundario"
-          disabled={carregando} onClick={atualizar}>Atualizar dados</button>
+          disabled={carregando} onClick={atualizar}>{pendencia ? 'Consultar situação da senha' : 'Atualizar dados'}</button>
       </header>
 
       <div className="terminal-retorno" aria-live="polite" aria-atomic="true">
         {carregando && <p className="operacao-aviso">{dados ? 'Processando…' : 'Carregando o terminal…'}</p>}
         {aviso && <p className={aviso.erro ? 'operacao-aviso operacao-erro' : 'operacao-aviso'}>{aviso.texto}</p>}
+        {!carregando && !aviso && pendencia && (
+          <p className="operacao-aviso">Consulte a situação da senha {pendencia.codigo} para confirmar a operação anterior.</p>
+        )}
       </div>
 
       <div className="terminal-colunas">

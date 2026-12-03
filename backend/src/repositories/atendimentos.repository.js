@@ -22,11 +22,11 @@ export async function buscarAtendimentoAtual(atendenteId) {
   return atendimento;
 }
 
-export async function buscarAtendimento(senhaId, atendenteId, conexao) {
+export async function buscarAtendimento(senhaId, atendenteId, conexao, { bloquear = Boolean(conexao) } = {}) {
   const [[atendimento]] = await (conexao ?? pool).execute(
     `${detalhesAtendimento}
      WHERE a.senha_id = CAST(? AS UNSIGNED) AND a.atendente_id = CAST(? AS UNSIGNED)
-     ${conexao ? 'FOR UPDATE' : ''}`,
+     ${bloquear ? 'FOR UPDATE' : ''}`,
     [senhaId, atendenteId],
   );
   return atendimento;

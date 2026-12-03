@@ -20,10 +20,10 @@ function textoDaChamada({ codigo, tipo, guiche, tentativa }) {
   return `${ultima}${tiposSenha[tipo]}, sequência ${sequencia}. Guichê ${destino}.`;
 }
 
-export function useAvisosSonoros(chamadas) {
+export function useAvisosSonoros(eventos) {
   const suportado = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   const [audio, setAudio] = useState('desativado');
-  const eventosVistos = useRef(null);
+  const eventosVistos = useRef(new Set());
   const sessaoAudio = useRef(0);
 
   const falhaDeAudio = useCallback((sessao) => {
@@ -52,14 +52,8 @@ export function useAvisosSonoros(chamadas) {
   }
 
   useEffect(() => {
-    if (!chamadas) return;
-    if (!eventosVistos.current) {
-      eventosVistos.current = new Set(chamadas.map(({ eventoId }) => eventoId));
-      return;
-    }
-
     const sessao = sessaoAudio.current;
-    for (const chamada of [...chamadas].reverse()) {
+    for (const chamada of eventos) {
       if (eventosVistos.current.has(chamada.eventoId)) continue;
       eventosVistos.current.add(chamada.eventoId);
       if (audio === 'ativo' && sessao === sessaoAudio.current) {
@@ -70,7 +64,7 @@ export function useAvisosSonoros(chamadas) {
         }
       }
     }
-  }, [chamadas, audio, falhaDeAudio]);
+  }, [eventos, audio, falhaDeAudio]);
 
   useEffect(() => () => {
     sessaoAudio.current++;

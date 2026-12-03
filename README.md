@@ -43,7 +43,9 @@ nassauTickets/
 ## Atendimento
 
 - `GET /atendimentos/atual` consulta o atendimento ativo do atendente autenticado. Retorna HTTP 204 quando não houver atendimento.
+- `GET /atendimentos/:senhaId` retorna os dados e o estado confirmado de um atendimento do próprio atendente, inclusive `ATENDIDA` e `NÃO_COMPARECEU`. Retorna HTTP 404 se a senha não estiver atribuída ao solicitante.
 - `POST /atendimentos/:senhaId/rechamar`, `/iniciar`, `/finalizar` e `/nao-comparecimento` operam sobre a senha atribuída ao atendente. Uma transição incompatível com o estado atual retorna HTTP 409.
+- Se a resposta de uma finalização ou de um registro de não comparecimento se perder, o terminal guarda a pendência na sessão da aba. Use **Consultar situação da senha** para confirmar o resultado. Uma nova tentativa fica disponível somente após a consulta e se o estado ainda permitir a ação.
 - A primeira chamada reserva o atendente e o guichê até a finalização ou o registro de não comparecimento. A rechamada é a segunda e última tentativa. A ausência é confirmada manualmente pelo atendente após duas chamadas, sem tempo mínimo imposto pelo sistema (PN-09).
 - Rechamar e iniciar exigem o guichê ativo da atribuição e expediente aberto. Uma senha já chamada que continuar pendente às 17h pode ser retomada no próximo expediente. A finalização de atendimento iniciado e o registro de não comparecimento ficam disponíveis fora do expediente, mesmo se o guichê tiver sido desativado (PN-11).
 
@@ -53,7 +55,9 @@ Na raiz do projeto, execute `npm --prefix backend run simular`. O script usa 100
 
 ## Painel de chamadas
 
-`GET /painel/chamadas` é público e pode ser consultado periodicamente. Retorna `{ "chamadas": [...] }` com até cinco eventos, do mais recente ao mais antigo. A primeira chamada e a rechamada ocupam posições próprias. Cada item contém `eventoId` (código da senha e tentativa), `codigo`, `tipo`, `guiche` (código), `chamadaEm` (UTC) e `tentativa` (`1` ou `2`). O painel pode usar `eventoId` para emitir o aviso apenas para chamadas novas e usar a tentativa `2` para sinalizar a última chamada.
+`GET /painel/chamadas` é público. O campo `chamadas` contém até cinco eventos para exibição, do mais recente ao mais antigo. A primeira chamada e a rechamada ocupam posições próprias. Cada chamada tem `eventoId` (código da senha e tentativa), `codigo`, `tipo`, `guiche` (código), `chamadaEm` (UTC) e `tentativa` (`1` ou `2`).
+
+A primeira consulta retorna um `cursor` inicial (string) e `eventos` vazio. A cada dois segundos, o painel envia o último cursor recebido em `GET /painel/chamadas?depoisDe=<cursor>`. A resposta inclui até 100 novos eventos confirmados em ordem de registro e o cursor para o próximo lote. Se a conexão cair, o painel retoma a partir do mesmo cursor enquanto a página permanecer aberta. Com o áudio ativado, o painel anuncia cada `eventoId` uma vez e sinaliza a tentativa `2` como última chamada.
 
 ## Relatórios gerenciais e auditoria
 

@@ -93,9 +93,9 @@ Os fluxos referenciam os [requisitos funcionais](requisitos-funcionais.md), os [
 - **Pré-condições.** AA autenticado e senha em `EM_ATENDIMENTO` sob responsabilidade registrada.
 - **Fluxo principal.** 1. O AA confirma a conclusão. 2. O AS valida o estado, registra o horário de finalização e muda a senha para `ATENDIDA`. 3. Os horários passam a compor o detalhamento e os indicadores.
 - **Fluxos alternativos.** Se o expediente tiver encerrado, o AA conclui normalmente o atendimento já iniciado.
-- **Fluxos de exceção.** Senhas em estados diferentes de `EM_ATENDIMENTO` não recebem outro encerramento. Falha de persistência impede a confirmação.
+- **Fluxos de exceção.** Senhas em estados diferentes de `EM_ATENDIMENTO` não recebem outro encerramento. Falha de persistência impede a confirmação. Se a resposta for perdida, o AA consulta a situação da senha. O terminal só permite repetir a ação após essa consulta e se a senha ainda estiver em `EM_ATENDIMENTO`.
 - **Pós-condições.** A senha fica atendida e a duração real pode ser calculada.
-- **Requisitos relacionados.** RF-022, RF-023, RF-039, RF-040, RF-043, RNF-016, RNF-018.
+- **Requisitos relacionados.** RF-022, RF-023, RF-039, RF-040, RF-043, RNF-016, RNF-018, RNF-019.
 - **Regras de negócio relacionadas.** RN-011, RN-014, RN-018, RN-022, RN-028, RN-029.
 
 ## UC-009 — Registrar não comparecimento
@@ -105,9 +105,9 @@ Os fluxos referenciam os [requisitos funcionais](requisitos-funcionais.md), os [
 - **Pré-condições.** Senha em `CHAMADA_NOVAMENTE`, sem comparecimento e com o critério de espera atendido.
 - **Fluxo principal.** 1. O fluxo recebe o gatilho aprovado. 2. O AS confirma as duas chamadas e a ausência de início do atendimento. 3. O AS registra `NÃO_COMPARECEU` e preserva o histórico.
 - **Fluxos alternativos.** Se o cliente comparecer antes do registro de ausência, o fluxo pode seguir UC-007.
-- **Fluxos de exceção.** Após uma única chamada ou com atendimento já iniciado, o AS rejeita a transição.
+- **Fluxos de exceção.** Após uma única chamada ou com atendimento já iniciado, o AS rejeita a transição. Se a resposta for perdida, o AA consulta a situação da senha. O terminal só permite repetir a ação após essa consulta e se a senha ainda estiver em `CHAMADA_NOVAMENTE`.
 - **Pós-condições.** A senha está encerrada por não comparecimento, com os campos de início e finalização em branco.
-- **Requisitos relacionados.** RF-023 a RF-025, RF-044, RNF-016, RNF-022.
+- **Requisitos relacionados.** RF-023 a RF-025, RF-044, RNF-016, RNF-019, RNF-022.
 - **Regras de negócio relacionadas.** RN-011, RN-013, RN-022, RN-029, RN-030.
 
 ## UC-010 — Consultar painel de chamadas
@@ -117,7 +117,7 @@ Os fluxos referenciam os [requisitos funcionais](requisitos-funcionais.md), os [
 - **Pré-condições.** Painel conectado ao sistema.
 - **Fluxo principal.** 1. O painel apresenta as últimas cinco senhas chamadas com seus guichês. 2. Ao receber uma chamada confirmada, atualiza a lista automaticamente e emite aviso visual e sonoro. 3. Na segunda chamada, emite o aviso de última chamada.
 - **Fluxos alternativos.** Com menos de cinco senhas chamadas, o painel apresenta somente as disponíveis. O mecanismo de exibição de rechamadas segue PN-10.
-- **Fluxos de exceção.** Se a fonte de chamadas ficar indisponível, o painel sinaliza que a atualização está suspensa e retoma a partir dos registros confirmados ao reconectar.
+- **Fluxos de exceção.** Se a fonte de chamadas ficar indisponível, o painel sinaliza a interrupção e mantém a última lista recebida. Ao reconectar, recupera os eventos após o último cursor confirmado e usa os identificadores para evitar avisos sonoros duplicados.
 - **Pós-condições.** O cliente vê apenas chamadas já realizadas. Senhas em espera nunca são antecipadas.
 - **Requisitos relacionados.** RF-026 a RF-028, RF-038, RNF-010, RNF-019, RNF-028, RNF-030, RNF-032.
 - **Regras de negócio relacionadas.** RN-012, RN-025.
