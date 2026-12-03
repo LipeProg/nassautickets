@@ -9,6 +9,7 @@ import { filaRoutes } from './routes/fila.routes.js';
 import { guicheRoutes } from './routes/guiches.routes.js';
 import { healthRoutes } from './routes/health.routes.js';
 import { painelRoutes } from './routes/painel.routes.js';
+import { relatorioRoutes } from './routes/relatorios.routes.js';
 
 export const app = express();
 
@@ -21,5 +22,6 @@ app.use('/atendentes', atendenteRoutes);
 app.use('/atendimentos', atendimentoRoutes);
 app.use('/guiches', guicheRoutes);
 app.use('/painel', painelRoutes);
+app.use('/relatorios', relatorioRoutes);
 app.use(filaRoutes);
 app.use(tratarErros);

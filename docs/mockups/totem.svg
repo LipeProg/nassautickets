@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 800 960" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Totem de emissão de senhas</title>
+<desc id="descricao">Tela de toque com três tipos de senha e confirmação de emissão.</desc>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="800" height="960" rx="0" fill="#edf3f7"/>
+<rect x="0" y="0" width="800" height="76" rx="0" fill="#103550"/>
+<rect x="42" y="20" width="36" height="36" rx="10" fill="#287eac"/>
+<path d="M60 29v18m-9-9h18" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89" y="45" fill="#ffffff" font-size="23" font-weight="700" text-anchor="start">nassauTickets</text>
+<text x="758" y="46" fill="#e0edf6" font-size="16" font-weight="600" text-anchor="end">Emissão de senhas</text>
+<text x="50" y="156" fill="#142f43" font-size="34" font-weight="700" text-anchor="start">Escolha o tipo de atendimento</text>
+<rect x="50" y="203" width="700" height="114" rx="16" fill="#ffffff" stroke="#cfdee8"/>
+<rect x="69" y="221" width="80" height="78" rx="12" fill="#e2eff7"/>
+<text x="109" y="271" fill="#145e90" font-size="26" font-weight="700" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">SP</text>
+<text x="174" y="272" fill="#142f43" font-size="28" font-weight="700" text-anchor="start">Senha prioritária</text>
+<circle cx="704" cy="260" r="21" fill="#145e90"/>
+<path d="M697 260h13m-6-6 6 6-6 6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="50" y="342" width="700" height="114" rx="16" fill="#ffffff" stroke="#cfdee8"/>
+<rect x="69" y="360" width="80" height="78" rx="12" fill="#e2eff7"/>
+<text x="109" y="410" fill="#145e90" font-size="26" font-weight="700" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">SE</text>
+<text x="174" y="411" fill="#142f43" font-size="28" font-weight="700" text-anchor="start">Retirada de exames</text>
+<circle cx="704" cy="399" r="21" fill="#145e90"/>
+<path d="M697 399h13m-6-6 6 6-6 6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="50" y="481" width="700" height="114" rx="16" fill="#ffffff" stroke="#cfdee8"/>
+<rect x="69" y="499" width="80" height="78" rx="12" fill="#e2eff7"/>
+<text x="109" y="549" fill="#145e90" font-size="26" font-weight="700" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">SG</text>
+<text x="174" y="550" fill="#142f43" font-size="28" font-weight="700" text-anchor="start">Atendimento geral</text>
+<circle cx="704" cy="538" r="21" fill="#145e90"/>
+<path d="M697 538h13m-6-6 6 6-6 6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="50" y="629" width="700" height="278" rx="19" fill="#103550"/>
+<text x="400" y="681" fill="#c4e3f4" font-size="22" font-weight="700" text-anchor="middle">Senha emitida</text>
+<text x="400" y="767" fill="#ffffff" font-size="57" font-weight="700" text-anchor="middle" font-family="Consolas, Liberation Mono, monospace">261202-SE004</text>
+<path d="M88 811H712" stroke="#44728c" stroke-width="1"/>
+<text x="400" y="863" fill="#ffffff" font-size="24" font-weight="600" text-anchor="middle">Aguarde a chamada no painel.</text>
+</g>
+</svg>

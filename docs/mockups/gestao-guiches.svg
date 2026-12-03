@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="646" viewBox="0 0 1200 646" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Gestão de guichês</title>
+<desc id="descricao">Lista de guichês com código e situação, ações de manutenção e formulário de cadastro.</desc>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="646" rx="0" fill="#edf3f7"/>
+<rect x="0" y="0" width="1200" height="76" rx="0" fill="#103550"/>
+<rect x="42" y="20" width="36" height="36" rx="10" fill="#287eac"/>
+<path d="M60 29v18m-9-9h18" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89" y="45" fill="#ffffff" font-size="23" font-weight="700" text-anchor="start">nassauTickets</text>
+<text x="1158" y="46" fill="#e0edf6" font-size="16" font-weight="600" text-anchor="end">Gestor</text>
+<text x="365" y="46" fill="#c4dce9" font-size="15" font-weight="500" text-anchor="start">Atendentes</text>
+<text x="495" y="46" fill="#ffffff" font-size="15" font-weight="700" text-anchor="start">Guichês</text>
+<rect x="495" y="71" width="56" height="5" rx="2" fill="#70c3ed"/>
+<text x="603" y="46" fill="#c4dce9" font-size="15" font-weight="500" text-anchor="start">Relatórios e auditoria</text>
+<text x="42" y="145" fill="#142f43" font-size="36" font-weight="700" text-anchor="start">Gestão de guichês</text>
+<rect x="960" y="108" width="198" height="46" rx="9" fill="#145e90"/>
+<text x="1059.0" y="136.0" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Novo guichê</text>
+<rect x="42" y="180" width="710" height="374" rx="15" fill="#ffffff" stroke="#cfdee8"/>
+<text x="62" y="222" fill="#142f43" font-size="22" font-weight="700" text-anchor="start">Guichês cadastrados</text>
+<rect x="62" y="243" width="670" height="250" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<rect x="63" y="244" width="668" height="33" rx="7" fill="#f6f9fb"/>
+<text x="76" y="266" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Código</text>
+<text x="278" y="266" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Situação</text>
+<text x="470" y="266" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Ações</text>
+<path d="M62 277H732" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="309.0" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">01</text>
+<text x="278" y="309.0" fill="#145e90" font-size="14" font-weight="600" text-anchor="start">Ativo</text>
+<text x="470" y="309.0" fill="#145e90" font-size="14" font-weight="600" text-anchor="start">Editar  ·  Desativar</text>
+<path d="M62 331H732" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="363.0" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02</text>
+<text x="278" y="363.0" fill="#145e90" font-size="14" font-weight="600" text-anchor="start">Ativo</text>
+<text x="470" y="363.0" fill="#145e90" font-size="14" font-weight="600" text-anchor="start">Editar  ·  Desativar</text>
+<path d="M62 385H732" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="417.0" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">03</text>
+<text x="278" y="417.0" fill="#145e90" font-size="14" font-weight="600" text-anchor="start">Ativo</text>
+<text x="470" y="417.0" fill="#145e90" font-size="14" font-weight="600" text-anchor="start">Editar  ·  Desativar</text>
+<path d="M62 439H732" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="471.0" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">04</text>
+<text x="278" y="471.0" fill="#496174" font-size="14" font-weight="500" text-anchor="start">Inativo</text>
+<text x="470" y="471.0" fill="#145e90" font-size="14" font-weight="600" text-anchor="start">Editar  ·  Reativar</text>
+<rect x="774" y="180" width="384" height="374" rx="15" fill="#ffffff" stroke="#cfdee8"/>
+<text x="797" y="222" fill="#142f43" font-size="22" font-weight="700" text-anchor="start">Novo guichê</text>
+<text x="797" y="273" fill="#142f43" font-size="14" font-weight="700" text-anchor="start">Código do guichê</text>
+<rect x="797" y="284" width="338" height="46" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<text x="810" y="313" fill="#496174" font-size="16" font-weight="500" text-anchor="start">Ex.: 05</text>
+<path d="M797 365H1135" stroke="#cfdee8" stroke-width="1"/>
+<rect x="797" y="393" width="338" height="46" rx="9" fill="#145e90"/>
+<text x="966.0" y="421.0" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Cadastrar guichê</text>
+<rect x="797" y="454" width="338" height="46" rx="9" fill="#ffffff" stroke="#cfdee8"/>
+<text x="966.0" y="482.0" fill="#145e90" font-size="15" font-weight="700" text-anchor="middle">Cancelar</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Login do nassauTickets</title>
+<desc id="descricao">Tela de acesso de atendentes e gestor com campos de login e senha.</desc>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1120" height="700" rx="0" fill="#edf3f7"/>
+<rect x="0" y="0" width="452" height="700" rx="0" fill="#103550"/>
+<rect x="56" y="53" width="36" height="36" rx="10" fill="#287eac"/>
+<path d="M74 62v18m-9-9h18" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="103" y="78" fill="#ffffff" font-size="23" font-weight="700" text-anchor="start">nassauTickets</text>
+<text x="56" y="283" fill="#ffffff" font-size="39" font-weight="700" text-anchor="start">Laboratório de</text>
+<text x="56" y="332" fill="#ffffff" font-size="39" font-weight="700" text-anchor="start">análises clínicas</text>
+<path d="M82 498h110a20 20 0 0 1 20 20v80a20 20 0 0 1-20 20H82a20 20 0 0 1-20-20v-80a20 20 0 0 1 20-20Z" fill="none" stroke="#487795" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136 522v72m-36-36h72M241 532h141m-141 30h108m-108 30h66" fill="none" stroke="#78aac6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="536" y="118" width="500" height="462" rx="20" fill="#ffffff" stroke="#cfdee8"/>
+<text x="576" y="183" fill="#142f43" font-size="38" font-weight="700" text-anchor="start">Entrar</text>
+<text x="576" y="216" fill="#496174" font-size="16" font-weight="500" text-anchor="start">Acesso do atendente e do gestor</text>
+<text x="576" y="268" fill="#142f43" font-size="14" font-weight="700" text-anchor="start">Login</text>
+<rect x="576" y="279" width="420" height="46" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<text x="589" y="308" fill="#496174" font-size="16" font-weight="500" text-anchor="start">Digite seu login</text>
+<text x="576" y="360" fill="#142f43" font-size="14" font-weight="700" text-anchor="start">Senha</text>
+<rect x="576" y="371" width="420" height="46" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<text x="589" y="400" fill="#496174" font-size="16" font-weight="500" text-anchor="start">Digite sua senha</text>
+<rect x="576" y="457" width="420" height="54" rx="9" fill="#145e90"/>
+<text x="786.0" y="489.0" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Entrar</text>
+</g>
+</svg>

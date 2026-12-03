@@ -1,0 +1,115 @@
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: #142f43;
+  background: #edf3f7;
+  --azul-escuro: #103550;
+  --azul: #145e90;
+  --azul-claro: #8fcaf0;
+  --branco: #fff;
+  --cinza-texto: #496174;
+  --cinza-borda: #cfdee8;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.largura {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.cabecalho {
+  color: var(--branco);
+  background: var(--azul-escuro);
+}
+
+.cabecalho :focus-visible {
+  outline-color: var(--azul-claro);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.75rem;
+  gap: 0.5rem 2rem;
+  padding-block: 0.75rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--branco);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.marca-icone {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: #287eac;
+}
+
+.navegacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.85rem;
+}
+
+.navegacao a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.2rem;
+  border-bottom: 2px solid transparent;
+  color: #d4e9f6;
+  text-decoration: none;
+}
+
+.navegacao a:hover,
+.navegacao a[aria-current="page"] {
+  border-bottom-color: var(--azul-claro);
+  color: var(--branco);
+}
+
+.conteudo {
+  padding-block: clamp(2rem, 6vw, 4rem);
+}
+
+.pagina-provisoria {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 1rem;
+  background: var(--branco);
+}
+
+.pagina-provisoria h1 {
+  margin: 0 0 0.4rem;
+  color: var(--azul-escuro);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.pagina-provisoria p {
+  margin: 0;
+  color: var(--cinza-texto);
+}

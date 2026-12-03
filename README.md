@@ -49,3 +49,18 @@ nassauTickets/
 ## Painel de chamadas
 
 `GET /painel/chamadas` é público e pode ser consultado periodicamente. Retorna `{ "chamadas": [...] }` com até cinco eventos, do mais recente ao mais antigo. A primeira chamada e a rechamada ocupam posições próprias. Cada item contém `eventoId` (código da senha e tentativa), `codigo`, `tipo`, `guiche` (código), `chamadaEm` (UTC) e `tentativa` (`1` ou `2`). O painel pode usar `eventoId` para emitir o aviso apenas para chamadas novas e usar a tentativa `2` para sinalizar a última chamada.
+
+## Relatórios gerenciais e auditoria
+
+Os endpoints exigem `Authorization: Bearer <token>` de um gestor ativo. O período é obrigatório.
+
+| Endpoint | Consulta |
+| --- | --- |
+| `GET /relatorios/diario?data=2026-12-02` | Emissões e atendimentos concluídos no dia indicado. |
+| `GET /relatorios/mensal?mes=2026-12` | Emissões e atendimentos concluídos no mês indicado. |
+| `GET /relatorios/auditoria?data=2026-12-02` ou `?mes=2026-12` | Emissões, chamadas, inícios e finalizações registrados no período, com uma linha por senha. |
+
+- O objeto `periodo` contém `inicio`, `fimExclusivo` e `fuso`. Os limites são dias civis em `America/Recife`. Os horários dos registros são devolvidos em UTC.
+- Os relatórios diário e mensal retornam `periodo`, `totais` (`emitidas` e `atendidas`), `porTipo` (SP, SE e SG com os mesmos totais e `tempoMedioAtendimentoSegundos`), `indicadores` e `senhas`. O detalhamento inclui `codigo`, `tipo`, `emitidaEm`, `inicioEm`, `fimEm` e `guiche`.
+- A emissão conta no período de `emitidaEm`, e o atendimento conta no período de `fimEm`. A lista de senhas inclui todas as que foram emitidas ou concluídas no período, uma vez por relatório. Os indicadores calculam `tempoMedioAtendimentoSegundos` (do início à finalização) e `tempoMedioEsperaSegundos` (da emissão ao início) sobre os atendimentos concluídos no período. Sem conclusões, as médias são `null`.
+- A auditoria retorna `periodo` e `registros`. Cada registro contém `senha` (código), `atendente` (`id` e `nome`), `guiche`, `primeiraChamadaEm`, `segundaChamadaEm`, `inicioEm` e `fimEm`. As chamadas registradas e o guichê atribuído continuam visíveis mesmo se a senha não for atendida. Campos sem informação, inclusive início e finalização para senhas sem atendimento concluído, retornam `null`.

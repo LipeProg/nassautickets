@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1125" viewBox="0 0 1200 1125" role="img" aria-labelledby="titulo descricao">
+<title id="titulo">Relatórios e auditoria</title>
+<desc id="descricao">Consulta por dia ou mês com totais, médias, detalhamento por senha e horários da auditoria.</desc>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1200" height="1125" rx="0" fill="#edf3f7"/>
+<rect x="0" y="0" width="1200" height="76" rx="0" fill="#103550"/>
+<rect x="42" y="20" width="36" height="36" rx="10" fill="#287eac"/>
+<path d="M60 29v18m-9-9h18" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="89" y="45" fill="#ffffff" font-size="23" font-weight="700" text-anchor="start">nassauTickets</text>
+<text x="1158" y="46" fill="#e0edf6" font-size="16" font-weight="600" text-anchor="end">Gestor</text>
+<text x="365" y="46" fill="#c4dce9" font-size="15" font-weight="500" text-anchor="start">Atendentes</text>
+<text x="495" y="46" fill="#c4dce9" font-size="15" font-weight="500" text-anchor="start">Guichês</text>
+<text x="603" y="46" fill="#ffffff" font-size="15" font-weight="700" text-anchor="start">Relatórios e auditoria</text>
+<rect x="603" y="71" width="176" height="5" rx="2" fill="#70c3ed"/>
+<text x="42" y="145" fill="#142f43" font-size="36" font-weight="700" text-anchor="start">Relatórios e auditoria</text>
+<rect x="42" y="173" width="1116" height="111" rx="15" fill="#ffffff" stroke="#cfdee8"/>
+<text x="63" y="211" fill="#142f43" font-size="14" font-weight="700" text-anchor="start">Período</text>
+<rect x="63" y="223" width="91" height="46" rx="9" fill="#145e90"/>
+<text x="108.5" y="251.0" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Diário</text>
+<rect x="158" y="223" width="95" height="46" rx="9" fill="#ffffff" stroke="#cfdee8"/>
+<text x="205.5" y="251.0" fill="#145e90" font-size="15" font-weight="700" text-anchor="middle">Mensal</text>
+<text x="276" y="211" fill="#142f43" font-size="14" font-weight="700" text-anchor="start">Data</text>
+<rect x="276" y="222" width="245" height="46" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<text x="289" y="251" fill="#496174" font-size="16" font-weight="500" text-anchor="start">02/12/2026</text>
+<path d="M487 237h18v17h-18zM487 242h18m-13-9v6m8-6v6" fill="none" stroke="#145e90" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="538" y="223" width="152" height="46" rx="9" fill="#145e90"/>
+<text x="614.0" y="251.0" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Consultar</text>
+<text x="1130" y="251" fill="#496174" font-size="14" font-weight="500" text-anchor="end">Horário de Recife</text>
+<rect x="42" y="306" width="270" height="105" rx="12" fill="#ffffff" stroke="#cfdee8"/>
+<text x="57" y="339" fill="#496174" font-size="14" font-weight="600" text-anchor="start">Senhas emitidas</text>
+<text x="57" y="386" fill="#103550" font-size="28" font-weight="700" text-anchor="start">24</text>
+<rect x="324" y="306" width="270" height="105" rx="12" fill="#ffffff" stroke="#cfdee8"/>
+<text x="339" y="339" fill="#496174" font-size="14" font-weight="600" text-anchor="start">Senhas atendidas</text>
+<text x="339" y="386" fill="#103550" font-size="28" font-weight="700" text-anchor="start">9</text>
+<rect x="606" y="306" width="270" height="105" rx="12" fill="#ffffff" stroke="#cfdee8"/>
+<text x="621" y="339" fill="#496174" font-size="14" font-weight="600" text-anchor="start">Tempo médio de atendimento</text>
+<text x="621" y="386" fill="#103550" font-size="28" font-weight="700" text-anchor="start">6 min 40 s</text>
+<rect x="888" y="306" width="270" height="105" rx="12" fill="#ffffff" stroke="#cfdee8"/>
+<text x="903" y="339" fill="#496174" font-size="14" font-weight="600" text-anchor="start">Tempo médio de espera</text>
+<text x="903" y="386" fill="#103550" font-size="28" font-weight="700" text-anchor="start">4 min 15 s</text>
+<rect x="42" y="430" width="1116" height="195" rx="15" fill="#ffffff" stroke="#cfdee8"/>
+<text x="62" y="468" fill="#142f43" font-size="22" font-weight="700" text-anchor="start">Resumo por tipo de senha</text>
+<rect x="62" y="484" width="1076" height="127" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<rect x="63" y="485" width="1074" height="33" rx="7" fill="#f6f9fb"/>
+<text x="76" y="507" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Tipo de senha</text>
+<text x="402" y="507" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Emitidas</text>
+<text x="570" y="507" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Atendidas</text>
+<text x="749" y="507" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Tempo médio de atendimento</text>
+<path d="M62 518H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="538.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">SP · Prioritária</text>
+<text x="402" y="538.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">8</text>
+<text x="570" y="538.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">4</text>
+<text x="749" y="538.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">9 min 30 s</text>
+<path d="M62 549H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="569.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">SE · Retirada de exames</text>
+<text x="402" y="569.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">5</text>
+<text x="570" y="569.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">3</text>
+<text x="749" y="569.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">2 min</text>
+<path d="M62 580H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="600.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">SG · Geral</text>
+<text x="402" y="600.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">11</text>
+<text x="570" y="600.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">2</text>
+<text x="749" y="600.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">8 min</text>
+<rect x="42" y="645" width="1116" height="194" rx="15" fill="#ffffff" stroke="#cfdee8"/>
+<text x="62" y="682" fill="#142f43" font-size="22" font-weight="700" text-anchor="start">Detalhamento das senhas</text>
+<rect x="62" y="699" width="1076" height="127" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<rect x="63" y="700" width="1074" height="33" rx="7" fill="#f6f9fb"/>
+<text x="76" y="722" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Senha</text>
+<text x="249" y="722" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Tipo</text>
+<text x="311" y="722" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Emissão</text>
+<text x="519" y="722" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Início</text>
+<text x="727" y="722" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Finalização</text>
+<text x="977" y="722" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Guichê</text>
+<path d="M62 733H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="753.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">261202-SP007</text>
+<text x="249" y="753.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">SP</text>
+<text x="311" y="753.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02/12/2026 · 09:33</text>
+<text x="519" y="753.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02/12/2026 · 09:39</text>
+<text x="727" y="753.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02/12/2026 · 09:40</text>
+<text x="977" y="753.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">01</text>
+<path d="M62 764H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="784.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">261202-SP008</text>
+<text x="249" y="784.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">SP</text>
+<text x="311" y="784.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02/12/2026 · 09:35</text>
+<text x="519" y="784.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">—</text>
+<text x="727" y="784.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">—</text>
+<text x="977" y="784.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02</text>
+<path d="M62 795H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="815.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">261202-SE004</text>
+<text x="249" y="815.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">SE</text>
+<text x="311" y="815.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02/12/2026 · 09:39</text>
+<text x="519" y="815.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02/12/2026 · 09:42</text>
+<text x="727" y="815.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02/12/2026 · 09:44</text>
+<text x="977" y="815.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">01</text>
+<rect x="42" y="860" width="1116" height="194" rx="15" fill="#ffffff" stroke="#cfdee8"/>
+<text x="62" y="898" fill="#142f43" font-size="22" font-weight="700" text-anchor="start">Auditoria de atendimento</text>
+<rect x="62" y="915" width="1076" height="127" rx="8" fill="#ffffff" stroke="#cfdee8"/>
+<rect x="63" y="916" width="1074" height="33" rx="7" fill="#f6f9fb"/>
+<text x="76" y="938" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Senha</text>
+<text x="238" y="938" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Atendente</text>
+<text x="425" y="938" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Guichê</text>
+<text x="532" y="938" fill="#496174" font-size="13" font-weight="700" text-anchor="start">1ª chamada</text>
+<text x="670" y="938" fill="#496174" font-size="13" font-weight="700" text-anchor="start">2ª chamada</text>
+<text x="818" y="938" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Início</text>
+<text x="970" y="938" fill="#496174" font-size="13" font-weight="700" text-anchor="start">Finalização</text>
+<path d="M62 949H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="969.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">261202-SP007</text>
+<text x="238" y="969.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">Clara Almeida</text>
+<text x="425" y="969.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">01</text>
+<text x="532" y="969.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:38</text>
+<text x="670" y="969.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">—</text>
+<text x="818" y="969.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:39</text>
+<text x="970" y="969.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:40</text>
+<path d="M62 980H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="1000.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">261202-SP008</text>
+<text x="238" y="1000.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">Rafael Nunes</text>
+<text x="425" y="1000.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">02</text>
+<text x="532" y="1000.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:40</text>
+<text x="670" y="1000.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:42</text>
+<text x="818" y="1000.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">—</text>
+<text x="970" y="1000.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">—</text>
+<path d="M62 1011H1138" stroke="#cfdee8" stroke-width="1"/>
+<text x="76" y="1031.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">261202-SE004</text>
+<text x="238" y="1031.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">Clara Almeida</text>
+<text x="425" y="1031.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">01</text>
+<text x="532" y="1031.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:41</text>
+<text x="670" y="1031.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">—</text>
+<text x="818" y="1031.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:42</text>
+<text x="970" y="1031.5" fill="#142f43" font-size="14" font-weight="500" text-anchor="start">09:44</text>
+</g>
+</svg>
