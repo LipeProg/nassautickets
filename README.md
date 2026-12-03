@@ -38,3 +38,10 @@ nassauTickets/
 - `POST /senhas` recebe `{"tipo":"SP"}` (ou `SE`, `SG`) sem login e coloca a senha em espera. A numeração começa em `001` para cada tipo a cada dia. Ao alcançar `999`, novas emissões desse tipo retornam HTTP 409 até o próximo expediente.
 - `POST /fila/chamar` exige o token de um atendente com guichê selecionado. Retorna a primeira chamada ou HTTP 204 se não houver senha disponível. O turno inicial do dia é SP. No turno SE/SG, SE tem preferência. Dentro de cada tipo vale a ordem de emissão, com desempate pela sequência. Se o grupo da vez estiver vazio, chama-se o outro grupo e mantém-se a vez do grupo que faltou. Fila vazia preserva o turno.
 - A emissão e a primeira chamada funcionam diariamente das 07h até antes das 17h em `America/Recife`. Os horários de emissão e chamada são armazenados em UTC. As senhas em espera tornam-se inelegíveis às 17h. A API registra o descarte no banco na próxima verificação, feita ao iniciar e a cada minuto, inclusive para dias anteriores. O fechamento preserva as senhas que já foram chamadas.
+
+## Atendimento
+
+- `GET /atendimentos/atual` consulta o atendimento ativo do atendente autenticado. Retorna HTTP 204 quando não houver atendimento.
+- `POST /atendimentos/:senhaId/rechamar`, `/iniciar`, `/finalizar` e `/nao-comparecimento` operam sobre a senha atribuída ao atendente. Uma transição incompatível com o estado atual retorna HTTP 409.
+- A primeira chamada reserva o atendente e o guichê até a finalização ou o registro de não comparecimento. A rechamada é a segunda e última tentativa. A ausência é confirmada manualmente pelo atendente após duas chamadas, sem tempo mínimo imposto pelo sistema (PN-09).
+- Rechamar e iniciar exigem o guichê ativo da atribuição e expediente aberto. Uma senha já chamada que continuar pendente às 17h pode ser retomada no próximo expediente. A finalização de atendimento iniciado e o registro de não comparecimento ficam disponíveis fora do expediente, mesmo se o guichê tiver sido desativado (PN-11).

@@ -1,3 +1,5 @@
+import { ErroHttp } from './erro-http.js';
+
 const formatoRecife = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Recife',
   year: 'numeric',
@@ -20,4 +22,12 @@ export function obterHorarioOperacional() {
     aberto: hora >= 7 && hora < 17,
     encerradoHoje: hora >= 17,
   };
+}
+
+export function exigirExpedienteAberto(dataEsperada) {
+  const horario = obterHorarioOperacional();
+  if (!horario.aberto || (dataEsperada && horario.dataOperacional !== dataEsperada)) {
+    throw new ErroHttp(409, 'O expediente funciona das 07h às 17h (America/Recife).');
+  }
+  return horario;
 }

@@ -1,11 +1,12 @@
 import { emTransacao } from '../config/database.js';
+import { existeAtendimentoOcupando } from '../repositories/atendimentos.repository.js';
 import { buscarAtendente } from '../repositories/atendentes.repository.js';
 import { registrarEvento } from '../repositories/auditoria.repository.js';
 import * as expedientes from '../repositories/expediente.repository.js';
 import * as fila from '../repositories/fila.repository.js';
 import { buscarGuiche } from '../repositories/guiches.repository.js';
 import { ErroHttp } from '../utils/erro-http.js';
-import { obterHorarioOperacional } from '../utils/expediente.js';
+import { exigirExpedienteAberto, obterHorarioOperacional } from '../utils/expediente.js';
 import { validarCampos } from '../utils/validacao.js';
 
 function validarTipo(tipo) {
@@ -13,14 +14,6 @@ function validarTipo(tipo) {
     throw new ErroHttp(400, 'O tipo da senha deve ser SP, SE ou SG.');
   }
   return tipo;
-}
-
-function exigirExpedienteAberto(dataEsperada) {
-  const horario = obterHorarioOperacional();
-  if (!horario.aberto || (dataEsperada && horario.dataOperacional !== dataEsperada)) {
-    throw new ErroHttp(409, 'O expediente funciona das 07h às 17h (America/Recife).');
-  }
-  return horario;
 }
 
 export async function emitirSenha(dados) {
@@ -72,6 +65,9 @@ export async function chamarProximaSenha({ atendente, guicheId }) {
     if (!guiche?.ativo) throw new ErroHttp(409, 'O guichê está indisponível.');
     const responsavel = await buscarAtendente(atendente.id, conexao);
     if (!responsavel?.ativo) throw new ErroHttp(401, 'Acesso do atendente indisponível.');
+    if (await existeAtendimentoOcupando(conexao, { atendenteId: atendente.id, guicheId })) {
+      throw new ErroHttp(409, 'O atendente ou o guichê já tem um atendimento ativo.');
+    }
 
     const senha = await selecionarProximaSenha(conexao, dataOperacional, expediente.proximo_grupo);
     const { instante: chamadaEm } = exigirExpedienteAberto(dataOperacional);
