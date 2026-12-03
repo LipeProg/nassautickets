@@ -1,6 +1,10 @@
 import cors from 'cors';
 import express from 'express';
 import { env } from './config/env.js';
+import { tratarErros } from './middlewares/erros.middleware.js';
+import { atendenteRoutes } from './routes/atendentes.routes.js';
+import { authRoutes } from './routes/auth.routes.js';
+import { guicheRoutes } from './routes/guiches.routes.js';
 import { healthRoutes } from './routes/health.routes.js';
 
 export const app = express();
@@ -9,3 +13,7 @@ app.disable('x-powered-by');
 app.use(cors({ origin: env.corsOrigin }));
 app.use(express.json());
 app.use(healthRoutes);
+app.use('/auth', authRoutes);
+app.use('/atendentes', atendenteRoutes);
+app.use('/guiches', guicheRoutes);
+app.use(tratarErros);
