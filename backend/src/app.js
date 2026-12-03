@@ -4,6 +4,7 @@ import { env } from './config/env.js';
 import { tratarErros } from './middlewares/erros.middleware.js';
 import { atendenteRoutes } from './routes/atendentes.routes.js';
 import { authRoutes } from './routes/auth.routes.js';
+import { filaRoutes } from './routes/fila.routes.js';
 import { guicheRoutes } from './routes/guiches.routes.js';
 import { healthRoutes } from './routes/health.routes.js';
 
@@ -16,4 +17,5 @@ app.use(healthRoutes);
 app.use('/auth', authRoutes);
 app.use('/atendentes', atendenteRoutes);
 app.use('/guiches', guicheRoutes);
+app.use(filaRoutes);
 app.use(tratarErros);
