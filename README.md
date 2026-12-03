@@ -64,3 +64,8 @@ Os endpoints exigem `Authorization: Bearer <token>` de um gestor ativo. O perío
 - Os relatórios diário e mensal retornam `periodo`, `totais` (`emitidas` e `atendidas`), `porTipo` (SP, SE e SG com os mesmos totais e `tempoMedioAtendimentoSegundos`), `indicadores` e `senhas`. O detalhamento inclui `codigo`, `tipo`, `emitidaEm`, `inicioEm`, `fimEm` e `guiche`.
 - A emissão conta no período de `emitidaEm`, e o atendimento conta no período de `fimEm`. A lista de senhas inclui todas as que foram emitidas ou concluídas no período, uma vez por relatório. Os indicadores calculam `tempoMedioAtendimentoSegundos` (do início à finalização) e `tempoMedioEsperaSegundos` (da emissão ao início) sobre os atendimentos concluídos no período. Sem conclusões, as médias são `null`.
 - A auditoria retorna `periodo` e `registros`. Cada registro contém `senha` (código), `atendente` (`id` e `nome`), `guiche`, `primeiraChamadaEm`, `segundaChamadaEm`, `inicioEm` e `fimEm`. As chamadas registradas e o guichê atribuído continuam visíveis mesmo se a senha não for atendida. Campos sem informação, inclusive início e finalização para senhas sem atendimento concluído, retornam `null`.
+
+## Limitações conhecidas
+
+- O logout remove a sessão do navegador. Um JWT já emitido permanece válido até o vencimento.
+- Se o servidor gravar uma emissão e a resposta da API se perder por falha de rede, repetir a solicitação pode gerar outra senha para a mesma tentativa.

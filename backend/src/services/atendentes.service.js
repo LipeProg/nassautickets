@@ -1,5 +1,6 @@
 import { emTransacao } from '../config/database.js';
 import * as atendentes from '../repositories/atendentes.repository.js';
+import { existeAtendimentoOcupando } from '../repositories/atendimentos.repository.js';
 import { registrarEvento } from '../repositories/auditoria.repository.js';
 import { ErroHttp } from '../utils/erro-http.js';
 import { gerarHash } from '../utils/senhas.js';
@@ -63,6 +64,9 @@ export async function alterarAtendente(id, dados, atorId) {
       if (!atual) throw new ErroHttp(404, 'Atendente não encontrado.');
       if (atual.marca_gestor === 1 && alteracoes.ativo === false) {
         throw new ErroHttp(409, 'O gestor em exercício não pode ser desativado.');
+      }
+      if (alteracoes.ativo === false && await existeAtendimentoOcupando(conexao, { atendenteId: id })) {
+        throw new ErroHttp(409, 'O atendente tem um atendimento ativo. Encerre-o antes de desativar o cadastro.');
       }
 
       await atendentes.atualizarAtendente(conexao, id, alteracoes);

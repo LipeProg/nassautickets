@@ -1,4 +1,5 @@
 import { emTransacao } from '../config/database.js';
+import { existeAtendimentoNoGuiche, existeAtendimentoOcupando } from '../repositories/atendimentos.repository.js';
 import { registrarEvento } from '../repositories/auditoria.repository.js';
 import * as guiches from '../repositories/guiches.repository.js';
 import { ErroHttp } from '../utils/erro-http.js';
@@ -43,6 +44,14 @@ export async function alterarGuiche(id, dados, atorId) {
   try {
     return await emTransacao(async (conexao) => {
       const atual = await consultarGuiche(id, conexao);
+      if (alteracoes.ativo === false && await existeAtendimentoOcupando(conexao, { guicheId: id })) {
+        throw new ErroHttp(409, 'O guichê tem um atendimento ativo. Encerre-o antes de desativar o guichê.');
+      }
+      if (alteracoes.codigo !== undefined && alteracoes.codigo !== atual.codigo &&
+          await existeAtendimentoNoGuiche(conexao, id)) {
+        throw new ErroHttp(409, 'O código deste guichê é fixo porque já existem chamadas registradas.');
+      }
+
       await guiches.atualizarGuiche(conexao, id, alteracoes);
       const atualizado = await consultarGuiche(id, conexao);
       let tipo = 'GUICHE_ATUALIZADO';

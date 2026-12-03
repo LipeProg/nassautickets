@@ -32,9 +32,11 @@ export async function buscarAtendimento(senhaId, atendenteId, conexao) {
   return atendimento;
 }
 
-export async function existeAtendimentoOcupando(conexao, { atendenteId, guicheId, apenasIniciados = false }) {
+export async function existeAtendimentoOcupando(conexao, {
+  atendenteId = null, guicheId = null, apenasIniciados = false,
+}) {
   const estados = apenasIniciados ? "'EM_ATENDIMENTO'" : estadosAtivos;
-  // O chamador já bloqueou as linhas do guichê e do atendente, nessa ordem.
+  // A consulta usa a primeira leitura consistente após o bloqueio dos recursos informados.
   const [[ocupado]] = await conexao.execute(
     `SELECT 1 FROM atendimento a
      JOIN senha s ON s.id = a.senha_id
@@ -44,6 +46,14 @@ export async function existeAtendimentoOcupando(conexao, { atendenteId, guicheId
     [atendenteId, guicheId],
   );
   return Boolean(ocupado);
+}
+
+export async function existeAtendimentoNoGuiche(conexao, guicheId) {
+  const [[atendimento]] = await conexao.execute(
+    'SELECT 1 FROM atendimento WHERE guiche_id = CAST(? AS UNSIGNED) LIMIT 1',
+    [guicheId],
+  );
+  return Boolean(atendimento);
 }
 
 export async function atualizarAtendimento(conexao, senhaId, estado, horarios) {
