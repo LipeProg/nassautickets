@@ -1,0 +1,113 @@
+.totem {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+
+.totem h1 {
+  margin: 0 0 1.75rem;
+  color: var(--azul-escuro);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.totem-opcoes {
+  display: grid;
+  gap: 1rem;
+}
+
+.totem-opcao {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.65rem, 3vw, 1.5rem);
+  min-height: 6.5rem;
+  padding: 0.9rem clamp(0.7rem, 3vw, 1.35rem);
+  border: 1px solid var(--cinza-borda);
+  border-radius: 1rem;
+  background: var(--branco);
+  color: var(--azul-escuro);
+  font: inherit;
+  font-size: clamp(1.05rem, 4vw, 1.75rem);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.totem-opcao:not(:disabled):hover {
+  border-color: var(--azul);
+  background: #f6f9fb;
+}
+
+.totem-opcao:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.totem-tipo,
+.totem-seta {
+  display: grid;
+  place-items: center;
+}
+
+.totem-tipo {
+  width: clamp(2.6rem, 10vw, 4.8rem);
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  background: #e2eff7;
+  color: var(--azul);
+  font-family: Consolas, "Liberation Mono", monospace;
+}
+
+.totem-seta {
+  width: clamp(1.65rem, 5vw, 2.55rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--branco);
+  font-size: 0.85em;
+}
+
+.totem-retorno,
+.totem-comprovante {
+  margin: 1.4rem 0 0;
+  padding: clamp(1.2rem, 4vw, 2.25rem);
+  border-radius: 1rem;
+}
+
+.totem-retorno {
+  border: 1px solid var(--cinza-borda);
+  background: var(--branco);
+}
+
+.totem-retorno[role="alert"] {
+  border-inline-start: 0.3rem solid var(--azul);
+}
+
+.totem-retorno p {
+  margin: 0.35rem 0 0;
+  color: var(--cinza-texto);
+}
+
+.totem-comprovante {
+  background: var(--azul-escuro);
+  color: var(--branco);
+  text-align: center;
+}
+
+.totem-comprovante p {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  font-weight: 600;
+}
+
+.totem-comprovante p:first-child {
+  color: #c4e3f4;
+}
+
+.totem-comprovante strong {
+  display: block;
+  margin: 0.8rem 0 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #44728c;
+  font: 700 clamp(1.55rem, 7.1vw, 3.5rem) / 1.1 Consolas, "Liberation Mono", monospace;
+}

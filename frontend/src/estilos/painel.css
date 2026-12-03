@@ -1,0 +1,157 @@
+.painel-cabecalho,
+.painel-linha,
+.painel-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.painel-cabecalho {
+  margin-bottom: 1.25rem;
+}
+
+.painel h1,
+.painel h2,
+.painel p {
+  margin: 0;
+}
+
+.painel h1 {
+  color: var(--azul-escuro);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.painel-audio {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--azul);
+  border-radius: 0.6rem;
+  background: var(--azul);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.painel-audio:hover {
+  background: var(--azul-escuro);
+}
+
+.painel .painel-aviso {
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 0.65rem;
+  background: var(--branco);
+  color: var(--azul-escuro);
+}
+
+.painel-chamadas {
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.6vw, 2rem);
+}
+
+.painel-destaque {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 28rem;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border-radius: 1.3rem;
+  background: var(--azul-escuro);
+  color: var(--branco);
+  overflow-wrap: anywhere;
+}
+
+.painel-destaque h2,
+.painel-destaque .painel-tipo,
+.painel-destino span {
+  color: #d4e9f6;
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+}
+
+.painel .painel-codigo {
+  margin: clamp(1rem, 4vw, 2.5rem) 0 0.35rem;
+  font: 700 clamp(1.85rem, 5.15vw, 4.25rem) / 1.05 Consolas, "Liberation Mono", monospace;
+}
+
+.painel-destino {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #4a7893;
+}
+
+.painel-destino strong {
+  font: 700 clamp(2.8rem, 7vw, 5.2rem) / 1.05 Consolas, "Liberation Mono", monospace;
+}
+
+.painel-rodape {
+  margin-top: 1.35rem;
+  color: #d4e9f6;
+  font-weight: 600;
+}
+
+.painel-rodape span {
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.5rem;
+  background: #285975;
+  color: var(--branco);
+}
+
+.painel-historico h2 {
+  margin-bottom: 0.8rem;
+  color: var(--azul-escuro);
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+}
+
+.painel-historico ol {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.painel-historico li {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cinza-borda);
+  border-radius: 0.85rem;
+  background: var(--branco);
+  overflow-wrap: anywhere;
+}
+
+.painel-linha strong {
+  font: 700 clamp(1.05rem, 2vw, 1.55rem) / 1.2 Consolas, "Liberation Mono", monospace;
+}
+
+.painel-linha:first-child span {
+  color: var(--azul);
+  font-weight: 700;
+}
+
+.painel-detalhes {
+  margin-top: 0.5rem;
+  color: var(--cinza-texto);
+}
+
+.painel time {
+  font-family: Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 48rem) {
+  .painel-chamadas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .painel-destaque {
+    min-height: 0;
+  }
+}
