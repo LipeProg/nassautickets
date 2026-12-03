@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
+    "simular": "node scripts/simular.js",
     "criar-gestor": "node scripts/criar-gestor.js",
     "redefinir-senha-gestor": "node scripts/redefinir-senha-gestor.js"
   },

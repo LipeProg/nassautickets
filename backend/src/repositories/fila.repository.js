@@ -47,10 +47,18 @@ export async function atualizarSequencia(conexao, dataOperacional, tipo, sequenc
 export async function inserirSenha(conexao, { dataOperacional, tipo, sequencia, codigo, emitidaEm }) {
   const [resultado] = await conexao.execute(
     `INSERT INTO senha (data_operacional, tipo, sequencia, codigo, emitida_em, estado)
-     VALUES (?, ?, ?, ?, ?, 'AGUARDANDO')`,
+     VALUES (?, ?, ?, ?, ?, 'EMITIDA')`,
     [dataOperacional, tipo, sequencia, codigo, emitidaEm],
   );
   return String(resultado.insertId);
+}
+
+export async function colocarSenhaEmEspera(conexao, senhaId) {
+  const [resultado] = await conexao.execute(
+    "UPDATE senha SET estado = 'AGUARDANDO' WHERE id = CAST(? AS UNSIGNED) AND estado = 'EMITIDA'",
+    [senhaId],
+  );
+  if (resultado.affectedRows !== 1) throw new Error('Falha ao incluir a senha emitida na fila.');
 }
 
 export async function buscarPrimeiraPorTipo(conexao, dataOperacional, tipo) {

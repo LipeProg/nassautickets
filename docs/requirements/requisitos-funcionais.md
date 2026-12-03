@@ -152,4 +152,7 @@ A estratégia técnica indicada no README para tratar a concorrência na chamada
 | PN-11 | Expediente | Definir calendário e fuso, política de emissão fora do horário, tratamento de senhas chamadas sem atendimento iniciado às 17h e representação do descarte no sistema. A regra de descarte da fila e a conclusão de atendimentos já iniciados estão definidas. Ver RN-015 a RN-019. |
 | PN-12 | Relatórios | Definir o critério de corte diário e mensal, o tratamento de atendimentos que cruzem períodos, indicadores complementares, filtros, eventual exportação e se será calculado tempo médio de espera. Ver RN-027 e RN-028. |
 | PN-13 | Auditoria | Definir eventos e campos adicionais aos de RN-029, regras de consulta, filtros e prazo de retenção. |
-| PN-14 | Simulação | Definir granularidade dos sorteios de duração, geração de dados sintéticos e forma de executar a simulação de modo isolado da operação real. |
+
+### Decisão adotada para a simulação
+
+**PN-14.** O comando `npm run simular`, executado em `backend/`, processa em memória 100 senhas fictícias por categoria, todas disponíveis no início. Aplica a alternância da fila, sorteia durações contínuas para SP e SG e usa as probabilidades previstas em RN-021 e RN-022. O resumo calcula médias apenas entre senhas atendidas. A simulação roda sem banco de dados e sem esperar o tempo sorteado.

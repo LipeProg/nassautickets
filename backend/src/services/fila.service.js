@@ -7,6 +7,7 @@ import * as fila from '../repositories/fila.repository.js';
 import { buscarGuiche } from '../repositories/guiches.repository.js';
 import { ErroHttp } from '../utils/erro-http.js';
 import { exigirExpedienteAberto, obterHorarioOperacional } from '../utils/expediente.js';
+import { ordemTiposDaVez, proximoGrupoDaChamada } from '../utils/prioridade-fila.js';
 import { validarCampos } from '../utils/validacao.js';
 
 function validarTipo(tipo) {
@@ -48,6 +49,7 @@ export async function emitirSenha(dados, chave) {
     const codigo = `${dataCodigo}-${tipo}${String(sequencia).padStart(3, '0')}`;
     await fila.atualizarSequencia(conexao, dataOperacional, tipo, sequencia);
     const id = await fila.inserirSenha(conexao, { dataOperacional, tipo, sequencia, codigo, emitidaEm });
+    await fila.colocarSenhaEmEspera(conexao, id);
     if (chaveNormalizada) await fila.vincularEmissao(conexao, chaveNormalizada, id);
     await registrarEvento(conexao, 'SENHA_EMITIDA', { senhaId: id });
 
@@ -56,8 +58,7 @@ export async function emitirSenha(dados, chave) {
 }
 
 async function selecionarProximaSenha(conexao, dataOperacional, proximoGrupo) {
-  const tipos = proximoGrupo === 'SE_SG' ? ['SE', 'SG', 'SP'] : ['SP', 'SE', 'SG'];
-  for (const tipo of tipos) {
+  for (const tipo of ordemTiposDaVez(proximoGrupo)) {
     const senha = await fila.buscarPrimeiraPorTipo(conexao, dataOperacional, tipo);
     if (senha) return senha;
   }
@@ -87,7 +88,7 @@ export async function chamarProximaSenha({ atendente, guicheId }) {
     if (!senha) return null;
 
     const senhaId = String(senha.id);
-    const proximoGrupo = senha.tipo === 'SP' ? 'SE_SG' : 'SP';
+    const proximoGrupo = proximoGrupoDaChamada(senha.tipo);
     await fila.registrarPrimeiraChamada(conexao, { senhaId, atendenteId: atendente.id, guicheId, chamadaEm });
     await expedientes.atualizarProximoGrupo(conexao, dataOperacional, proximoGrupo);
     await registrarEvento(conexao, 'SENHA_CHAMADA', { atorId: atendente.id, guicheId, senhaId });

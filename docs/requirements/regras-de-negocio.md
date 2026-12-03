@@ -37,7 +37,7 @@ As **exigências do professor** vêm da especificação da etapa 02. O [README](
 | Origem | Destino | Evento e condição |
 | --- | --- | --- |
 | Criação | `EMITIDA` | A emissão gera um código único para o tipo escolhido. |
-| `EMITIDA` | `AGUARDANDO` | O sistema inclui a senha na fila. A separação em estados descreve o ciclo funcional. |
+| `EMITIDA` | `AGUARDANDO` | O sistema inclui a senha na fila na mesma transação que a criou. A emissão só é confirmada após essa transição. |
 | `AGUARDANDO` | `CHAMADA` | Primeira chamada da senha selecionada para um guichê, dentro do expediente. |
 | `CHAMADA` | `CHAMADA_NOVAMENTE` | Segunda e última chamada, quando necessária e dentro do expediente. |
 | `CHAMADA` | `EM_ATENDIMENTO` | Cliente comparece na primeira chamada. |
@@ -62,7 +62,7 @@ Fora das transições do quadro, a máquina nominal rejeita mudanças de estado.
 
 | ID | Classificação | Regra | Referências |
 | --- | --- | --- | --- |
-| RN-020 | Exigência do professor | Na simulação, SP tem média de 15 minutos com variação de 5 minutos para mais ou para menos em igual distribuição. SG tem média de 5 minutos com variação de 3 minutos para mais ou para menos em igual distribuição. A granularidade do sorteio (contínua ou em passos) fica a validar. | RF-045, PN-14 |
+| RN-020 | Exigência do professor | Na simulação, SP segue distribuição uniforme contínua entre 10 e 20 minutos, com média de 15 minutos. SG segue distribuição uniforme contínua entre 2 e 8 minutos, com média de 5 minutos. | RF-045, PN-14 |
 | RN-021 | Exigência do professor | Na simulação de SE, 95% dos atendimentos duram 1 minuto e os outros 5% duram 5 minutos. | RF-045 |
 | RN-022 | Exigência do professor | Na simulação, aproximadamente 5% das senhas emitidas não são atendidas. Na operação real, os tempos vêm dos eventos efetivamente registrados. Uma senha real só deixa de ser atendida por um desfecho operacional previsto, como não comparecimento ou descarte no fechamento da fila. Nenhuma senha real é descartada por sorteio. | RF-025, RF-041, RF-045, UC-008, UC-009, UC-013 |
 
