@@ -111,6 +111,8 @@ npm --prefix frontend run dev
 
 ## Emissão e fila
 
+Para testar o fluxo fora das 07h às 17h, configure `IGNORAR_EXPEDIENTE=true` no `backend/.env` e reinicie a API. Durante o teste, o encerramento automático da fila fica pausado. Emita uma senha nova se a fila já tiver sido descartada. Ao terminar, volte para `false` e reinicie a API. Em `NODE_ENV=production`, a jornada padrão é obrigatória.
+
 - `POST /senhas` recebe `{"tipo":"SP"}` (ou `SE`, `SG`) sem login. A senha é criada em `EMITIDA` e passa a `AGUARDANDO` na mesma transação MySQL. A API só confirma a emissão depois que a senha entra na fila. A numeração começa em `001` para cada tipo a cada dia. Ao alcançar `999`, novas emissões desse tipo retornam HTTP 409 até o próximo expediente.
 - O Totem envia um UUID no cabeçalho `Idempotency-Key` e conserva a chave na sessão da aba até confirmar a emissão. Repetir a requisição com a mesma chave e tipo devolve a senha original, inclusive fora do expediente. Reusar a chave com outro tipo retorna HTTP 409. Clientes que omitem o cabeçalho continuam criando uma nova senha a cada requisição.
 - `POST /fila/chamar` exige o token de um atendente com guichê selecionado. Retorna a primeira chamada ou HTTP 204 se não houver senha disponível. O turno inicial do dia é SP. No turno SE/SG, SE tem preferência. Dentro de cada tipo vale a ordem de emissão, com desempate pela sequência. Se o grupo da vez estiver vazio, chama-se o outro grupo e mantém-se a vez do grupo que faltou. Fila vazia preserva o turno.

@@ -1,3 +1,4 @@
+import { env } from '../config/env.js';
 import { ErroHttp } from './erro-http.js';
 
 const formatoRecife = new Intl.DateTimeFormat('en-CA', {
@@ -26,7 +27,8 @@ export function obterHorarioOperacional() {
 
 export function exigirExpedienteAberto(dataEsperada) {
   const horario = obterHorarioOperacional();
-  if (!horario.aberto || (dataEsperada && horario.dataOperacional !== dataEsperada)) {
+  if ((!env.ignorarExpediente && !horario.aberto)
+    || (dataEsperada && horario.dataOperacional !== dataEsperada)) {
     throw new ErroHttp(409, 'O expediente funciona das 07h às 17h (America/Recife).');
   }
   return horario;
