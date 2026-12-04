@@ -11,6 +11,7 @@ export const env = {
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
   jwtSecret: process.env.JWT_SECRET,
   bcryptCost: Number(process.env.BCRYPT_COST ?? 12),
+  ignorarExpediente: process.env.NODE_ENV !== 'production' && process.env.IGNORAR_EXPEDIENTE === 'true',
   db: {
     host: process.env.DB_HOST ?? '127.0.0.1',
     port: Number(process.env.DB_PORT ?? 3306),

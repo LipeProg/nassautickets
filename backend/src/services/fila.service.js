@@ -1,4 +1,5 @@
 import { emTransacao } from '../config/database.js';
+import { env } from '../config/env.js';
 import { existeAtendimentoOcupando } from '../repositories/atendimentos.repository.js';
 import { buscarAtendente } from '../repositories/atendentes.repository.js';
 import { registrarEvento } from '../repositories/auditoria.repository.js';
@@ -36,7 +37,9 @@ export async function emitirSenha(dados, chave) {
     const { dataOperacional } = exigirExpedienteAberto();
     await expedientes.garantirExpediente(conexao, dataOperacional);
     const expediente = await expedientes.bloquearExpediente(conexao, dataOperacional);
-    if (expediente.fechamento_processado_em) throw new ErroHttp(409, 'Expediente já encerrado.');
+    if (!env.ignorarExpediente && expediente.fechamento_processado_em) {
+      throw new ErroHttp(409, 'Expediente já encerrado.');
+    }
 
     const ultimaSequencia = await fila.bloquearSequencia(conexao, dataOperacional, tipo);
     const { instante: emitidaEm } = exigirExpedienteAberto(dataOperacional);
@@ -73,7 +76,9 @@ export async function chamarProximaSenha({ atendente, guicheId }) {
     const expediente = await expedientes.bloquearExpediente(conexao, dataOperacional);
     exigirExpedienteAberto(dataOperacional);
     if (!expediente) return null;
-    if (expediente.fechamento_processado_em) throw new ErroHttp(409, 'Expediente já encerrado.');
+    if (!env.ignorarExpediente && expediente.fechamento_processado_em) {
+      throw new ErroHttp(409, 'Expediente já encerrado.');
+    }
 
     const guiche = await buscarGuiche(guicheId, conexao);
     if (!guiche?.ativo) throw new ErroHttp(409, 'O guichê está indisponível.');
@@ -98,6 +103,7 @@ export async function chamarProximaSenha({ atendente, guicheId }) {
 }
 
 export async function fecharExpedientesPendentes() {
+  if (env.ignorarExpediente) return;
   const pendentes = await expedientes.listarFechamentosPendentes(obterHorarioOperacional());
 
   for (const { dataOperacional } of pendentes) {
